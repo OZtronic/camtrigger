@@ -68,6 +68,17 @@ parowanie z kamerą. Na co dzień ten plik nie jest potrzebny.
 
 📄 Instrukcja krok po kroku: [instrukcja-esptool.pdf](docs/instrukcja-esptool.pdf)
 
+## Integracja z Betaflight (MSP)
+
+Moduł można podpiąć do kontrolera lotu (4 przewody: 5 V, GND, TX, RX)
+i dostać status kamery w OSD (Custom Message 1–4), nagrywanie po
+uzbrojeniu oraz sterowanie z aparatury (przełącznik trybów, przycisk
+migawki). Po stronie Betaflight ustawiasz tylko port (MSP) i pola OSD —
+reszta konfiguracji jest w panelu modułu, łącznie ze znalezieniem
+wolnych kanałów AUX w zakładce Receiver.
+
+📄 Instrukcja krok po kroku: [instrukcja-msp.pdf](docs/instrukcja-msp.pdf)
+
 ## Gdy kamera nie reaguje na komendy
 
 > ### ⚠️ KAMERA NIE REAGUJE NA KOMENDY?
