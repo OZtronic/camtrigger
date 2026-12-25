@@ -1,0 +1,79 @@
+# CamTrigger
+
+**Zdalne sterowanie kamerą sportową z panelu i aparatury FPV — przez Bluetooth.**
+Moduł CamTrigger łączy się z kamerą przez Bluetooth i pozwala sterować nią
+bez dotykania kamery: start/stop nagrywania, zmiana trybu, uśpienie i wybudzenie.
+W przygotowaniu: współpraca z Betaflight (MSP) i status kamery w OSD gogli —
+jako darmowa aktualizacja.
+
+Produkt marki **OZtronic**.
+
+## Co potrafi (v1.3.2)
+
+- parowanie z kamerą z panelu web (bonding — parowanie zapisuje się na stałe),
+- sam znajduje kamerę i łączy się z nią po każdym włączeniu
+  i po zerwaniu połączenia; wybudza też uśpioną kamerę,
+- panel web (PL / EN / DE) z ekranikiem kamery na żywo: tryb, REC,
+  bateria (też ładowanie), karta — wolne miejsce i liczba plików,
+  pozostały czas nagrania oraz zegar kamery,
+- synchronizacja zegara kamery przy każdym połączeniu — pliki z kamery
+  mają zawsze poprawną datę i godzinę,
+- przyciski: Start / Stop, tryby Wideo / Zdjęcie / Multi, Uśpij / Wybudź,
+  autotest połączenia,
+- obsługa domowej sieci WiFi — panel dostępny też w sieci domowej,
+- panel WiFi włącza się tylko na żądanie (przycisk BOOT na module)
+  i gaśnie po ustawionym czasie bezczynności — na co dzień radio
+  pracuje wyłącznie dla kamery,
+- dioda RGB, która „gada" z użytkownikiem: żółta migająca = sparuj
+  mnie, żółta = czekam na kamerę, niebieska = łączę / przyjąłem
+  komendę, zielona = połączono, czerwona = nagrywanie,
+- aktualizacje firmware przez panel web (OTA), bez kabla.
+
+## Aktualizacje
+
+Pliki firmware znajdują się w katalogu `firmware/` tego repozytorium,
+a opis zmian — w zakładce **Releases**.
+
+- Aktualizacja: pobierz `camtrigger-ota.bin` i wgraj w panelu modułu
+  (karta „Aktualizacja"). Parowanie z kamerą zostaje zachowane.
+- Pierwsza instalacja albo moduł, który nie odpowiada: plik
+  `camtrigger-full-0x0.bin` wgraj przez USB dowolnym flasherem ESP
+  (adres 0x0). Uwaga: pełny obraz kasuje pamięć modułu, w tym
+  parowanie z kamerą.
+
+## Gdy kamera nie reaguje na komendy
+
+> ### ⚠️ KAMERA NIE REAGUJE NA KOMENDY?
+> **1.** W panelu modułu kliknij **„Wyczyść parowania"**.
+> **2.** W kamerze: **Preferencje → Połączenia → Resetuj połączenia**.
+> **3.** W panelu kliknij **„Skanuj i połącz"** i sparuj od nowa.
+>
+> Obie strony muszą zapomnieć parowanie jednocześnie — to najczęstsza
+> przyczyna braku reakcji kamery mimo nawiązanego połączenia.
+>
+> Uwaga: po wgraniu pełnego obrazu przez USB (adres 0x0) pamięć
+> modułu — w tym parowanie — jest kasowana i sparowanie trzeba
+> powtórzyć. Aktualizacje przez panel (OTA) parowania nie kasują.
+
+## Zgodność
+
+- Kamery z interfejsem Open GoPro: HERO9 Black, HERO10 Black,
+  HERO11 Black, HERO11 Black Mini, HERO12 Black, HERO13 Black.
+  **Potwierdzone na żywo: GoPro HERO10 Black** — wszystkie funkcje
+  przetestowane z tą kamerą. Pozostałe modele działają według tej
+  samej specyfikacji, ale nie były jeszcze testowane.
+  HERO8 i starsze nie mają interfejsu Open GoPro i nie współpracują
+  z modułem.
+- Sprzęt modułu: ESP32-C3.
+
+## Informacje prawne
+
+CamTrigger to niezależny produkt OZtronic. Nazwy kamer wymienione
+w sekcji Zgodność są znakami towarowymi ich właścicieli. Ten produkt
+nie jest z nimi powiązany ani przez nich wspierany; nazwy służą
+wyłącznie opisowi zgodności.
+
+Oprogramowanie modułu jest własnościowe (© OZtronic) i korzysta
+z komponentów open source na licencjach Apache-2.0 i LGPL-2.1
+(m.in. ESP-IDF/Arduino-ESP32, NimBLE) — ich źródła i teksty licencji
+są dostępne w katalogu `third-party/` tego repozytorium.
