@@ -45,8 +45,9 @@ Ein Produkt der Marke **OZtronic**.
   Grün = verbunden, Rot = Aufnahme,
 - Kamerastatus im OSD von Betaflight 2025.12+ (MSP, Felder Custom Message 1–4):
   REC und Aufnahmezeit, Formatdaten (z. B. „2.7K60 LIN WYS"), Akku,
-  verbleibende Videozeit — Anschluss mit einem einzigen Kabel (TX des Moduls
-  an den RX eines freien UART am Flugcontroller), Konfiguration in der
+  verbleibende Videozeit — Anschluss mit zwei Signalleitungen (TX des
+  Moduls an den RX eines freien UART am Flugcontroller, RX des Moduls
+  an dessen TX), Konfiguration in der
   Registerkarte Betaflight,
 - Aufnahme beim Scharfschalten und Stopp beim Entschärfen mit einstellbarer
   Verzögerung (2–60 s) sowie Steuerung von der Fernsteuerung: Modus-Schalter

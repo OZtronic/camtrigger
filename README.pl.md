@@ -44,8 +44,9 @@ Produkt marki **OZtronic**.
   komendę, zielona = połączono, czerwona = nagrywanie,
 - status kamery w OSD Betaflight 2025.12+ (MSP, pola Custom Message 1–4):
   REC i czas nagrania, dane formatu (np. „2.7K60 LIN WYS”), bateria,
-  pozostały czas filmu — podłączenie jednym kabelkiem (TX modułu
-  do RX wolnego UART-u w kontrolerze lotu), konfiguracja w zakładce
+  pozostały czas filmu — podłączenie dwoma przewodami sygnałowymi
+  (TX modułu do RX wolnego UART-u w kontrolerze lotu, a RX modułu
+  do jego TX), konfiguracja w zakładce
   Betaflight,
 - nagrywanie po uzbrojeniu i stop po rozbrojeniu z regulowanym
   opóźnieniem (2–60 s) oraz sterowanie z aparatury: przełącznik

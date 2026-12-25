@@ -44,8 +44,9 @@ An **OZtronic** brand product.
   green = connected, red = recording,
 - camera status in the Betaflight 2025.12+ OSD (MSP, Custom Message 1–4 fields):
   REC and recording time, format data (e.g. "2.7K60 LIN WYS"), battery,
-  remaining video time — connected with a single cable (module TX to
-  the RX of a free UART on the flight controller), configuration in the
+  remaining video time — connected with two signal wires (module TX
+  to the RX of a free UART on the flight controller, module RX to
+  its TX), configuration in the
   Betaflight tab,
 - recording on arming and stop on disarming with an adjustable
   delay (2–60 s), plus control from the transmitter: a 2- or 3-position
