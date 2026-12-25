@@ -78,6 +78,30 @@ parowanie z kamerą. Na co dzień ten plik nie jest potrzebny.
 > modułu — w tym parowanie — jest kasowana i sparowanie trzeba
 > powtórzyć. Aktualizacje przez panel (OTA) parowania nie kasują.
 
+## Testy na żywo: CamTrigger a ELRS
+
+Moduł pracuje na dronie w gęstym otoczeniu radiowym, dlatego na stole
+sprawdziliśmy, jak łącze Bluetooth z kamerą znosi pracującą aparaturę
+ELRS 2,4 GHz:
+
+- aparatura włączona w normalnej odległości — brak jakiegokolwiek
+  wpływu na łącze z kamerą,
+- moduł ok. 1 m od kamery, aparatura przysunięta na ok. 40 cm do
+  kamery — lagi, a jeszcze bliżej zerwanie połączenia,
+- moduł 7–10 cm od kamery — aparatura przysunięta nawet do samej
+  kamery nie robi różnicy, łącze trzyma stabilnie.
+
+Wniosek: moduł należy montować blisko kamery — tak jest zaprojektowany
+(docelowo ok. 3 cm). Sygnał modułu jest wtedy przy kamerze na tyle
+mocny, że zakłócenia od aparatury nie mają znaczenia. Moc Bluetooth
+można dodatkowo obniżyć w panelu (zakładka WiFi), żeby moduł sam jak
+najmniej zakłócał resztę elektroniki pokładowej (odbiornik RC, GPS).
+
+EN: Live-tested against an ELRS 2.4 GHz transmitter. With the module
+mounted 7–10 cm from the camera, the transmitter held right next to
+the camera does not disturb the link at all. Mount the module close
+to the camera (about 3 cm by design).
+
 ## Zgodność
 
 - Kamery z interfejsem Open GoPro: HERO9 Black, HERO10 Black,
