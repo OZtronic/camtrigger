@@ -136,6 +136,18 @@ to the camera (about 3 cm by design).
   USB procent baterii może powoli spadać. Po zatrzymaniu nagrania
   ładowanie wraca i CHG pojawia się ponownie.
 
+## Model i licencja firmware
+
+Firmware CamTriggera pobierzesz **za darmo** i możesz wgrać go na własną płytkę ESP32-C3 — instrukcje są w tym repozytorium, a kolejne aktualizacje moduł pobiera potem sam z panelu. Kto woli gotowe rozwiązanie, może kupić **zestaw OZtronic**: zmontowana płytka, obudowa, kabelek i wsparcie. Obie drogi są u nas mile widziane — nie walczymy z majsterkowiczami, sami z tego wyrośliśmy.
+
+Warunki korzystania z firmware (pełny tekst: [FIRMWARE-LICENSE.md](FIRMWARE-LICENSE.md)):
+
+- kod źródłowy **nie jest publikowany** i pozostaje własnością OZtronic;
+- firmware wolno pobierać i używać **na własny użytek**;
+- **nie wolno** sprzedawać firmware (samego ani jako składnika produktów osób trzecich, w tym płytek z wgranym firmware) ani go modyfikować.
+
+_In short (EN): the firmware is free to download and use for personal use. The source code is not published. You may not sell the firmware (alone or bundled in third-party products) or modify it. Ready-made kits are sold exclusively by OZtronic._
+
 ## Informacje prawne
 
 CamTrigger to niezależny produkt OZtronic. Nazwy kamer wymienione
