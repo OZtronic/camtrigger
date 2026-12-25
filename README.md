@@ -3,12 +3,12 @@
 **Zdalne sterowanie kamerą sportową z panelu i aparatury FPV — przez Bluetooth.**
 Moduł CamTrigger łączy się z kamerą przez Bluetooth i pozwala sterować nią
 bez dotykania kamery: start/stop nagrywania, zmiana trybu, uśpienie i wybudzenie.
-W przygotowaniu: współpraca z Betaflight (MSP) i status kamery w OSD gogli —
-jako darmowa aktualizacja.
+Od v1.5.0 moduł pokazuje też status kamery w OSD Betaflight (MSP).
+W przygotowaniu: automatyczne nagrywanie po uzbrojeniu — jako darmowa aktualizacja.
 
 Produkt marki **OZtronic**.
 
-## Co potrafi (v1.4.2)
+## Co potrafi (v1.5.0)
 
 - parowanie z kamerą z panelu web (bonding — parowanie zapisuje się na stałe),
 - sam znajduje kamerę i łączy się z nią po każdym włączeniu
@@ -31,6 +31,10 @@ Produkt marki **OZtronic**.
 - dioda RGB, która „gada" z użytkownikiem: żółta migająca = sparuj
   mnie, żółta = czekam na kamerę, niebieska = łączę / przyjąłem
   komendę, zielona = połączono, czerwona = nagrywanie,
+- status kamery w OSD Betaflight 2025.12+ (MSP, pola Custom Message 1–4):
+  REC i czas nagrania, tryb, bateria, pozostały czas filmu — podłączenie
+  jednym kabelkiem (TX modułu do RX wolnego UART-u w kontrolerze lotu),
+  przełącznik w zakładce Radio,
 - aktualizacje firmware przez panel web (OTA), bez kabla.
 
 ## Jak wygląda panel
@@ -45,7 +49,7 @@ Produkt marki **OZtronic**.
 
 ## Aktualizacje
 
-Do aktualizacji służy **jeden plik**: `camtrigger-webflasher-1.4.2.bin`
+Do aktualizacji służy **jeden plik**: `camtrigger-webflasher-1.5.0.bin`
 z katalogu `firmware/` tego repozytorium (numer w nazwie pliku to
 wersja firmware). Pobierz go i wgraj w panelu modułu
 (karta „Aktualizacja") — parowanie z kamerą zostaje zachowane.
@@ -58,7 +62,7 @@ przeznaczony wyłącznie do aktualizacji przez panel.
 
 Wyjątek dla zaawansowanych: pierwsza instalacja pustego modułu albo
 moduł, który nie odpowiada. Pełny obraz dla esptool leży osobno,
-w katalogu `firmware/esptool/` (`camtrigger-full-0x0-1.4.2.bin`,
+w katalogu `firmware/esptool/` (`camtrigger-full-0x0-1.5.0.bin`,
 adres 0x0). Uwaga: pełny obraz kasuje pamięć modułu, w tym
 parowanie z kamerą. Na co dzień ten plik nie jest potrzebny.
 
