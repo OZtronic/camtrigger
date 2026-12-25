@@ -3,19 +3,22 @@
 **Zdalne sterowanie kamerą sportową z panelu i aparatury FPV — przez Bluetooth.**
 Moduł CamTrigger łączy się z kamerą przez Bluetooth i pozwala sterować nią
 bez dotykania kamery: start/stop nagrywania, zmiana trybu, uśpienie i wybudzenie.
-Od v1.5.0 moduł pokazuje też status kamery w OSD Betaflight (MSP).
-W przygotowaniu: automatyczne nagrywanie po uzbrojeniu — jako darmowa aktualizacja.
+Od v1.5.0 moduł pokazuje też status kamery w OSD Betaflight (MSP),
+a od v1.6.0 nagrywa automatycznie po uzbrojeniu drona i steruje kamerą
+z aparatury. Od v1.7.14 z panelu zmienisz też ustawienia kamery.
 
 Produkt marki **OZtronic**.
 
-## Co potrafi (v1.5.0)
+## Co potrafi (v1.7.15)
 
 - parowanie z kamerą z panelu web (bonding — parowanie zapisuje się na stałe),
 - sam znajduje kamerę i łączy się z nią po każdym włączeniu
   i po zerwaniu połączenia; wybudza też uśpioną kamerę,
 - panel web (PL / EN / DE) z ekranikiem kamery na żywo: tryb, REC,
   bateria (też ładowanie), karta — wolne miejsce i liczba plików,
-  pozostały czas nagrania oraz zegar kamery,
+  pozostały czas nagrania, zegar kamery oraz format nagrywania
+  (rozdzielczość, liczba klatek, obiektyw i stabilizacja) czytany
+  na żywo z kamery,
 - synchronizacja zegara kamery przy każdym połączeniu — pliki z kamery
   mają zawsze poprawną datę i godzinę,
 - wskaźnik siły sygnału połączenia z kamerą (RSSI) na ekraniku kamery,
@@ -24,18 +27,30 @@ Produkt marki **OZtronic**.
   tylko gdy kamera jest daleko; ustawienie zapisuje się w module,
 - przyciski: Start / Stop, tryby Wideo / Zdjęcie / Multi, Uśpij / Wybudź,
   autotest połączenia,
+- zmiana ustawień kamery z panelu: rozdzielczość, liczba klatek,
+  obiektyw i stabilizacja HyperSmooth — panel zawsze pokazuje wartość
+  odczytaną z kamery z powrotem, a listy wyboru zawierają tylko
+  kombinacje, które kamera przyjmuje (macierz zgodności),
 - obsługa domowej sieci WiFi — panel dostępny też w sieci domowej,
-- panel WiFi włącza się tylko na żądanie (przycisk BOOT na module)
-  i gaśnie po ustawionym czasie bezczynności — na co dzień radio
-  pracuje wyłącznie dla kamery,
+- panel WiFi włącza się tylko na żądanie (przycisk BOOT na module;
+  sieć modułu nazywa się CamTrigger-XXXX, gdzie XXXX to końcówka
+  adresu MAC modułu) i gaśnie po ustawionym czasie bezczynności —
+  na co dzień radio pracuje wyłącznie dla kamery; wyjątek: po
+  aktualizacji firmware panel włącza się sam jeden raz,
 - dioda RGB, która „gada" z użytkownikiem: żółta migająca = sparuj
   mnie, żółta = czekam na kamerę, niebieska = łączę / przyjąłem
   komendę, zielona = połączono, czerwona = nagrywanie,
 - status kamery w OSD Betaflight 2025.12+ (MSP, pola Custom Message 1–4):
-  REC i czas nagrania, tryb, bateria, pozostały czas filmu — podłączenie
-  jednym kabelkiem (TX modułu do RX wolnego UART-u w kontrolerze lotu),
-  przełącznik w zakładce Radio,
-- aktualizacje firmware przez panel web (OTA), bez kabla.
+  REC i czas nagrania, dane formatu (np. „2.7K60 LIN WYS”), bateria,
+  pozostały czas filmu — podłączenie jednym kabelkiem (TX modułu
+  do RX wolnego UART-u w kontrolerze lotu), konfiguracja w zakładce
+  Betaflight,
+- nagrywanie po uzbrojeniu i stop po rozbrojeniu z regulowanym
+  opóźnieniem (2–60 s) oraz sterowanie z aparatury: przełącznik
+  trybów 2- lub 3-pozycyjny (z opcją odwrócenia kierunku) i przycisk
+  migawki,
+- aktualizacje firmware przez panel web (OTA), bez kabla — także
+  wprost z GitHuba: panel sam sprawdza nowe wersje i je instaluje.
 
 ## Jak wygląda panel
 
@@ -49,7 +64,7 @@ Produkt marki **OZtronic**.
 
 ## Aktualizacje
 
-Do aktualizacji służy **jeden plik**: `camtrigger-webflasher-1.7.14.bin`
+Do aktualizacji służy **jeden plik**: `camtrigger-webflasher-1.7.15.bin`
 z katalogu `firmware/` tego repozytorium (numer w nazwie pliku to
 wersja firmware). Pobierz go i wgraj w panelu modułu
 (karta „Aktualizacja") — parowanie z kamerą zostaje zachowane.
@@ -62,7 +77,7 @@ przeznaczony wyłącznie do aktualizacji przez panel.
 
 Wyjątek dla zaawansowanych: pierwsza instalacja pustego modułu albo
 moduł, który nie odpowiada. Pełny obraz dla esptool leży osobno,
-w katalogu `firmware/esptool/` (`camtrigger-full-0x0-1.7.14.bin`,
+w katalogu `firmware/esptool/` (`camtrigger-full-0x0-1.7.15.bin`,
 adres 0x0). Uwaga: pełny obraz kasuje pamięć modułu, w tym
 parowanie z kamerą. Na co dzień ten plik nie jest potrzebny.
 
@@ -72,8 +87,9 @@ parowanie z kamerą. Na co dzień ten plik nie jest potrzebny.
 
 Moduł można podpiąć do kontrolera lotu (4 przewody: 5 V, GND, TX, RX)
 i dostać status kamery w OSD (Custom Message 1–4), nagrywanie po
-uzbrojeniu oraz sterowanie z aparatury (przełącznik trybów, przycisk
-migawki). Po stronie Betaflight ustawiasz tylko port (MSP) i pola OSD —
+uzbrojeniu, stop po rozbrojeniu z opóźnieniem 2–60 s oraz sterowanie
+z aparatury (przełącznik trybów 2- lub 3-pozycyjny z opcją odwrócenia
+kierunku, przycisk migawki). Po stronie Betaflight ustawiasz tylko port (MSP) i pola OSD —
 reszta konfiguracji jest w panelu modułu, łącznie ze znalezieniem
 wolnych kanałów AUX w zakładce Receiver.
 
@@ -109,7 +125,7 @@ ELRS 2,4 GHz:
 Wniosek: moduł należy montować blisko kamery — tak jest zaprojektowany
 (docelowo ok. 3 cm). Sygnał modułu jest wtedy przy kamerze na tyle
 mocny, że zakłócenia od aparatury nie mają znaczenia. Moc Bluetooth
-można dodatkowo obniżyć w panelu (zakładka WiFi), żeby moduł sam jak
+można dodatkowo obniżyć w panelu (zakładka Radio), żeby moduł sam jak
 najmniej zakłócał resztę elektroniki pokładowej (odbiornik RC, GPS).
 
 EN: Live-tested against an ELRS 2.4 GHz transmitter. With the module
