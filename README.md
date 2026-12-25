@@ -49,7 +49,7 @@ Produkt marki **OZtronic**.
 
 ## Aktualizacje
 
-Do aktualizacji służy **jeden plik**: `camtrigger-webflasher-1.5.4.bin`
+Do aktualizacji służy **jeden plik**: `camtrigger-webflasher-1.5.5.bin`
 z katalogu `firmware/` tego repozytorium (numer w nazwie pliku to
 wersja firmware). Pobierz go i wgraj w panelu modułu
 (karta „Aktualizacja") — parowanie z kamerą zostaje zachowane.
@@ -62,7 +62,7 @@ przeznaczony wyłącznie do aktualizacji przez panel.
 
 Wyjątek dla zaawansowanych: pierwsza instalacja pustego modułu albo
 moduł, który nie odpowiada. Pełny obraz dla esptool leży osobno,
-w katalogu `firmware/esptool/` (`camtrigger-full-0x0-1.5.4.bin`,
+w katalogu `firmware/esptool/` (`camtrigger-full-0x0-1.5.5.bin`,
 adres 0x0). Uwaga: pełny obraz kasuje pamięć modułu, w tym
 parowanie z kamerą. Na co dzień ten plik nie jest potrzebny.
 
@@ -116,6 +116,14 @@ to the camera (about 3 cm by design).
   HERO8 i starsze nie mają interfejsu Open GoPro i nie współpracują
   z modułem.
 - Sprzęt modułu: ESP32-C3.
+
+## Warto wiedzieć
+
+- **Znacznik CHG przy baterii znika podczas nagrywania** — to zachowanie
+  kamery, nie modułu: GoPro wstrzymuje ładowanie na czas nagrywania
+  (duży pobór prądu i nagrzewanie), więc przy długim nagraniu na kablu
+  USB procent baterii może powoli spadać. Po zatrzymaniu nagrania
+  ładowanie wraca i CHG pojawia się ponownie.
 
 ## Informacje prawne
 
