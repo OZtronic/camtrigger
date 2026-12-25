@@ -1,0 +1,179 @@
+**Język / Language / Sprache:** **Polski** · [English](README.md) · [Deutsch](README.de.md)
+
+# CamTrigger
+
+**Zdalne sterowanie kamerą sportową z panelu i aparatury FPV — przez Bluetooth.**
+Moduł CamTrigger łączy się z kamerą przez Bluetooth i pozwala sterować nią
+bez dotykania kamery: start/stop nagrywania, zmiana trybu, uśpienie i wybudzenie.
+Od v1.5.0 moduł pokazuje też status kamery w OSD Betaflight (MSP),
+a od v1.6.0 nagrywa automatycznie po uzbrojeniu drona i steruje kamerą
+z aparatury. Od v1.7.14 z panelu zmienisz też ustawienia kamery.
+
+Produkt marki **OZtronic**.
+
+## Co potrafi (v1.7.15)
+
+- parowanie z kamerą z panelu web (bonding — parowanie zapisuje się na stałe),
+- sam znajduje kamerę i łączy się z nią po każdym włączeniu
+  i po zerwaniu połączenia; wybudza też uśpioną kamerę,
+- panel web (PL / EN / DE) z ekranikiem kamery na żywo: tryb, REC,
+  bateria (też ładowanie), karta — wolne miejsce i liczba plików,
+  pozostały czas nagrania, zegar kamery oraz format nagrywania
+  (rozdzielczość, liczba klatek, obiektyw i stabilizacja) czytany
+  na żywo z kamery,
+- synchronizacja zegara kamery przy każdym połączeniu — pliki z kamery
+  mają zawsze poprawną datę i godzinę,
+- wskaźnik siły sygnału połączenia z kamerą (RSSI) na ekraniku kamery,
+- regulowana moc Bluetooth w 8 stopniach (od -12 dBm do MAX +9 dBm)
+  — ciszej dla elektroniki pokładowej (odbiornik RC, GPS), mocniej
+  tylko gdy kamera jest daleko; ustawienie zapisuje się w module,
+- przyciski: Start / Stop, tryby Wideo / Zdjęcie / Multi, Uśpij / Wybudź,
+  autotest połączenia,
+- zmiana ustawień kamery z panelu: rozdzielczość, liczba klatek,
+  obiektyw i stabilizacja HyperSmooth — panel zawsze pokazuje wartość
+  odczytaną z kamery z powrotem, a listy wyboru zawierają tylko
+  kombinacje, które kamera przyjmuje (macierz zgodności),
+- obsługa domowej sieci WiFi — panel dostępny też w sieci domowej,
+- panel WiFi włącza się tylko na żądanie (przycisk BOOT na module;
+  sieć modułu nazywa się CamTrigger-XXXX, gdzie XXXX to końcówka
+  adresu MAC modułu) i gaśnie po ustawionym czasie bezczynności —
+  na co dzień radio pracuje wyłącznie dla kamery; wyjątek: po
+  aktualizacji firmware panel włącza się sam jeden raz,
+- dioda RGB, która „gada" z użytkownikiem: żółta migająca = sparuj
+  mnie, żółta = czekam na kamerę, niebieska = łączę / przyjąłem
+  komendę, zielona = połączono, czerwona = nagrywanie,
+- status kamery w OSD Betaflight 2025.12+ (MSP, pola Custom Message 1–4):
+  REC i czas nagrania, dane formatu (np. „2.7K60 LIN WYS”), bateria,
+  pozostały czas filmu — podłączenie jednym kabelkiem (TX modułu
+  do RX wolnego UART-u w kontrolerze lotu), konfiguracja w zakładce
+  Betaflight,
+- nagrywanie po uzbrojeniu i stop po rozbrojeniu z regulowanym
+  opóźnieniem (2–60 s) oraz sterowanie z aparatury: przełącznik
+  trybów 2- lub 3-pozycyjny (z opcją odwrócenia kierunku) i przycisk
+  migawki,
+- aktualizacje firmware przez panel web (OTA), bez kabla — także
+  wprost z GitHuba: panel sam sprawdza nowe wersje i je instaluje.
+
+## Jak wygląda panel
+
+![Ekranik kamery na żywo — zakładka Kamera](screenshots/panel-kamera.png)
+
+| | |
+|---|---|
+| ![Zakładka WiFi](screenshots/panel-wifi.png) | ![Aktualizacja firmware](screenshots/panel-aktualizacja.png) |
+| ![Informacje o module](screenshots/panel-info.png) | ![FAQ](screenshots/panel-faq.png) |
+| ![Zakładka Wyloguj](screenshots/panel-wyloguj.png) | |
+
+## Aktualizacje
+
+Do aktualizacji służy **jeden plik**: `camtrigger-webflasher-1.7.15.bin`
+z katalogu `firmware/` tego repozytorium (numer w nazwie pliku to
+wersja firmware). Pobierz go i wgraj w panelu modułu
+(karta „Aktualizacja") — parowanie z kamerą zostaje zachowane.
+Opis zmian znajdziesz w zakładce **Releases**.
+
+📄 Instrukcja krok po kroku: [instrukcja-ota.pdf](docs/instrukcja-ota.pdf)
+
+Pliku `camtrigger-webflasher` nie wgrywaj przez esptool — jest
+przeznaczony wyłącznie do aktualizacji przez panel.
+
+Wyjątek dla zaawansowanych: pierwsza instalacja pustego modułu albo
+moduł, który nie odpowiada. Pełny obraz dla esptool leży osobno,
+w katalogu `firmware/esptool/` (`camtrigger-full-0x0-1.7.15.bin`,
+adres 0x0). Uwaga: pełny obraz kasuje pamięć modułu, w tym
+parowanie z kamerą. Na co dzień ten plik nie jest potrzebny.
+
+📄 Instrukcja krok po kroku: [instrukcja-esptool.pdf](docs/instrukcja-esptool.pdf)
+
+## Integracja z Betaflight (MSP)
+
+Moduł można podpiąć do kontrolera lotu (4 przewody: 5 V, GND, TX, RX)
+i dostać status kamery w OSD (Custom Message 1–4), nagrywanie po
+uzbrojeniu, stop po rozbrojeniu z opóźnieniem 2–60 s oraz sterowanie
+z aparatury (przełącznik trybów 2- lub 3-pozycyjny z opcją odwrócenia
+kierunku, przycisk migawki). Po stronie Betaflight ustawiasz tylko port (MSP) i pola OSD —
+reszta konfiguracji jest w panelu modułu, łącznie ze znalezieniem
+wolnych kanałów AUX w zakładce Receiver.
+
+📄 Instrukcja krok po kroku: [instrukcja-msp.pdf](docs/instrukcja-msp.pdf)
+
+## Gdy kamera nie reaguje na komendy
+
+> ### ⚠️ KAMERA NIE REAGUJE NA KOMENDY?
+> **1.** W panelu modułu kliknij **„Wyczyść parowania"**.
+> **2.** W kamerze: **Preferencje → Połączenia → Resetuj połączenia**.
+> **3.** W panelu kliknij **„Skanuj i połącz"** i sparuj od nowa.
+>
+> Obie strony muszą zapomnieć parowanie jednocześnie — to najczęstsza
+> przyczyna braku reakcji kamery mimo nawiązanego połączenia.
+>
+> Uwaga: po wgraniu pełnego obrazu przez USB (adres 0x0) pamięć
+> modułu — w tym parowanie — jest kasowana i sparowanie trzeba
+> powtórzyć. Aktualizacje przez panel (OTA) parowania nie kasują.
+
+## Testy na żywo: CamTrigger a ELRS
+
+Moduł pracuje na dronie w gęstym otoczeniu radiowym, dlatego na stole
+sprawdziliśmy, jak łącze Bluetooth z kamerą znosi pracującą aparaturę
+ELRS 2,4 GHz:
+
+- aparatura włączona w normalnej odległości — brak jakiegokolwiek
+  wpływu na łącze z kamerą,
+- moduł ok. 1 m od kamery, aparatura przysunięta na ok. 40 cm do
+  kamery — lagi, a jeszcze bliżej zerwanie połączenia,
+- moduł 7–10 cm od kamery — aparatura przysunięta nawet do samej
+  kamery nie robi różnicy, łącze trzyma stabilnie.
+
+Wniosek: moduł należy montować blisko kamery — tak jest zaprojektowany
+(docelowo ok. 3 cm). Sygnał modułu jest wtedy przy kamerze na tyle
+mocny, że zakłócenia od aparatury nie mają znaczenia. Moc Bluetooth
+można dodatkowo obniżyć w panelu (zakładka Radio), żeby moduł sam jak
+najmniej zakłócał resztę elektroniki pokładowej (odbiornik RC, GPS).
+
+EN: Live-tested against an ELRS 2.4 GHz transmitter. With the module
+mounted 7–10 cm from the camera, the transmitter held right next to
+the camera does not disturb the link at all. Mount the module close
+to the camera (about 3 cm by design).
+
+## Zgodność
+
+- Kamery z interfejsem Open GoPro: HERO9 Black, HERO10 Black,
+  HERO11 Black, HERO11 Black Mini, HERO12 Black, HERO13 Black.
+  **Potwierdzone na żywo: GoPro HERO10 Black** — wszystkie funkcje
+  przetestowane z tą kamerą. Pozostałe modele działają według tej
+  samej specyfikacji, ale nie były jeszcze testowane.
+  HERO8 i starsze nie mają interfejsu Open GoPro i nie współpracują
+  z modułem.
+- Sprzęt modułu: ESP32-C3.
+
+## Warto wiedzieć
+
+- **Znacznik CHG przy baterii znika podczas nagrywania** — to zachowanie
+  kamery, nie modułu: GoPro wstrzymuje ładowanie na czas nagrywania
+  (duży pobór prądu i nagrzewanie), więc przy długim nagraniu na kablu
+  USB procent baterii może powoli spadać. Po zatrzymaniu nagrania
+  ładowanie wraca i CHG pojawia się ponownie.
+
+## Model i licencja firmware
+
+Firmware CamTriggera pobierzesz **za darmo** i możesz wgrać go na własną płytkę ESP32-C3 — instrukcje są w tym repozytorium, a kolejne aktualizacje moduł pobiera potem sam z panelu. Kto woli gotowe rozwiązanie, może kupić **zestaw OZtronic**: zmontowana płytka, obudowa, kabelek i wsparcie. Obie drogi są u nas mile widziane — nie walczymy z majsterkowiczami, sami z tego wyrośliśmy.
+
+Warunki korzystania z firmware (pełny tekst: [FIRMWARE-LICENSE.md](FIRMWARE-LICENSE.md)):
+
+- kod źródłowy **nie jest publikowany** i pozostaje własnością OZtronic;
+- firmware wolno pobierać i używać **na własny użytek**;
+- **nie wolno** sprzedawać firmware (samego ani jako składnika produktów osób trzecich, w tym płytek z wgranym firmware) ani go modyfikować.
+
+_In short (EN): the firmware is free to download and use for personal use. The source code is not published. You may not sell the firmware (alone or bundled in third-party products) or modify it. Ready-made kits are sold exclusively by OZtronic._
+
+## Informacje prawne
+
+CamTrigger to niezależny produkt OZtronic. Nazwy kamer wymienione
+w sekcji Zgodność są znakami towarowymi ich właścicieli. Ten produkt
+nie jest z nimi powiązany ani przez nich wspierany; nazwy służą
+wyłącznie opisowi zgodności.
+
+Oprogramowanie modułu jest własnościowe (© OZtronic) i korzysta
+z komponentów open source na licencjach Apache-2.0 i LGPL-2.1
+(m.in. ESP-IDF/Arduino-ESP32, NimBLE) — ich źródła i teksty licencji
+są dostępne w katalogu `third-party/` tego repozytorium.
