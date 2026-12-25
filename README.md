@@ -31,15 +31,19 @@ Produkt marki **OZtronic**.
 
 ## Aktualizacje
 
-Pliki firmware znajdują się w katalogu `firmware/` tego repozytorium,
-a opis zmian — w zakładce **Releases**.
+Do aktualizacji służy **jeden plik**: `camtrigger-webflasher.bin`
+z katalogu `firmware/` tego repozytorium. Pobierz go i wgraj
+w panelu modułu (karta „Aktualizacja") — parowanie z kamerą zostaje
+zachowane. Opis zmian znajdziesz w zakładce **Releases**.
 
-- Aktualizacja: pobierz `camtrigger-ota.bin` i wgraj w panelu modułu
-  (karta „Aktualizacja"). Parowanie z kamerą zostaje zachowane.
-- Pierwsza instalacja albo moduł, który nie odpowiada: plik
-  `camtrigger-full-0x0.bin` wgraj przez USB dowolnym flasherem ESP
-  (adres 0x0). Uwaga: pełny obraz kasuje pamięć modułu, w tym
-  parowanie z kamerą.
+Pliku `camtrigger-webflasher.bin` nie wgrywaj przez esptool — jest
+przeznaczony wyłącznie do aktualizacji przez panel.
+
+Wyjątek dla zaawansowanych: pierwsza instalacja pustego modułu albo
+moduł, który nie odpowiada. Pełny obraz dla esptool leży osobno,
+w katalogu `firmware/esptool/` (`camtrigger-full-0x0.bin`, adres 0x0).
+Uwaga: pełny obraz kasuje pamięć modułu, w tym parowanie z kamerą.
+Na co dzień ten plik nie jest potrzebny.
 
 ## Gdy kamera nie reaguje na komendy
 
