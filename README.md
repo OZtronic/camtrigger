@@ -29,21 +29,36 @@ Produkt marki **OZtronic**.
   komendę, zielona = połączono, czerwona = nagrywanie,
 - aktualizacje firmware przez panel web (OTA), bez kabla.
 
+## Jak wygląda panel
+
+![Ekranik kamery na żywo — zakładka Kamera](screenshots/panel-kamera.png)
+
+| | |
+|---|---|
+| ![Zakładka WiFi](screenshots/panel-wifi.png) | ![Aktualizacja firmware](screenshots/panel-aktualizacja.png) |
+| ![Informacje o module](screenshots/panel-info.png) | ![FAQ](screenshots/panel-faq.png) |
+| ![Zakładka Wyloguj](screenshots/panel-wyloguj.png) | |
+
 ## Aktualizacje
 
-Do aktualizacji służy **jeden plik**: `camtrigger-webflasher.bin`
-z katalogu `firmware/` tego repozytorium. Pobierz go i wgraj
-w panelu modułu (karta „Aktualizacja") — parowanie z kamerą zostaje
-zachowane. Opis zmian znajdziesz w zakładce **Releases**.
+Do aktualizacji służy **jeden plik**: `camtrigger-webflasher-1.3.2.bin`
+z katalogu `firmware/` tego repozytorium (numer w nazwie pliku to
+wersja firmware). Pobierz go i wgraj w panelu modułu
+(karta „Aktualizacja") — parowanie z kamerą zostaje zachowane.
+Opis zmian znajdziesz w zakładce **Releases**.
 
-Pliku `camtrigger-webflasher.bin` nie wgrywaj przez esptool — jest
+📄 Instrukcja krok po kroku: [instrukcja-ota.pdf](docs/instrukcja-ota.pdf)
+
+Pliku `camtrigger-webflasher` nie wgrywaj przez esptool — jest
 przeznaczony wyłącznie do aktualizacji przez panel.
 
 Wyjątek dla zaawansowanych: pierwsza instalacja pustego modułu albo
 moduł, który nie odpowiada. Pełny obraz dla esptool leży osobno,
-w katalogu `firmware/esptool/` (`camtrigger-full-0x0.bin`, adres 0x0).
-Uwaga: pełny obraz kasuje pamięć modułu, w tym parowanie z kamerą.
-Na co dzień ten plik nie jest potrzebny.
+w katalogu `firmware/esptool/` (`camtrigger-full-0x0-1.3.2.bin`,
+adres 0x0). Uwaga: pełny obraz kasuje pamięć modułu, w tym
+parowanie z kamerą. Na co dzień ten plik nie jest potrzebny.
+
+📄 Instrukcja krok po kroku: [instrukcja-esptool.pdf](docs/instrukcja-esptool.pdf)
 
 ## Gdy kamera nie reaguje na komendy
 
