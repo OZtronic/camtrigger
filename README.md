@@ -8,7 +8,7 @@ jako darmowa aktualizacja.
 
 Produkt marki **OZtronic**.
 
-## Co potrafi (v1.4.1)
+## Co potrafi (v1.4.2)
 
 - parowanie z kamerą z panelu web (bonding — parowanie zapisuje się na stałe),
 - sam znajduje kamerę i łączy się z nią po każdym włączeniu
@@ -18,8 +18,10 @@ Produkt marki **OZtronic**.
   pozostały czas nagrania oraz zegar kamery,
 - synchronizacja zegara kamery przy każdym połączeniu — pliki z kamery
   mają zawsze poprawną datę i godzinę,
-- wskaźnik siły sygnału połączenia z kamerą (RSSI) pod ekranikiem
-  w zakładce Kamera,
+- wskaźnik siły sygnału połączenia z kamerą (RSSI) na ekraniku kamery,
+- regulowana moc Bluetooth w 8 stopniach (od -12 dBm do MAX +9 dBm)
+  — ciszej dla elektroniki pokładowej (odbiornik RC, GPS), mocniej
+  tylko gdy kamera jest daleko; ustawienie zapisuje się w module,
 - przyciski: Start / Stop, tryby Wideo / Zdjęcie / Multi, Uśpij / Wybudź,
   autotest połączenia,
 - obsługa domowej sieci WiFi — panel dostępny też w sieci domowej,
@@ -43,7 +45,7 @@ Produkt marki **OZtronic**.
 
 ## Aktualizacje
 
-Do aktualizacji służy **jeden plik**: `camtrigger-webflasher-1.4.1.bin`
+Do aktualizacji służy **jeden plik**: `camtrigger-webflasher-1.4.2.bin`
 z katalogu `firmware/` tego repozytorium (numer w nazwie pliku to
 wersja firmware). Pobierz go i wgraj w panelu modułu
 (karta „Aktualizacja") — parowanie z kamerą zostaje zachowane.
@@ -56,7 +58,7 @@ przeznaczony wyłącznie do aktualizacji przez panel.
 
 Wyjątek dla zaawansowanych: pierwsza instalacja pustego modułu albo
 moduł, który nie odpowiada. Pełny obraz dla esptool leży osobno,
-w katalogu `firmware/esptool/` (`camtrigger-full-0x0-1.4.1.bin`,
+w katalogu `firmware/esptool/` (`camtrigger-full-0x0-1.4.2.bin`,
 adres 0x0). Uwaga: pełny obraz kasuje pamięć modułu, w tym
 parowanie z kamerą. Na co dzień ten plik nie jest potrzebny.
 
