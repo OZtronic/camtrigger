@@ -64,6 +64,10 @@ An **OZtronic** brand product.
 | ![Module information](screenshots/panel-info.png) | ![FAQ](screenshots/panel-faq.png) |
 | ![Log out tab](screenshots/panel-wyloguj.png) | |
 
+![Camera status in the goggles — Betaflight OSD](screenshots/osd-gogle.jpg)
+
+*Camera status in the goggles — Betaflight OSD*
+
 ## Updates
 
 Updating takes **one file**: `camtrigger-webflasher-1.7.20.bin`
