@@ -2,57 +2,43 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>CamTrigger Web Flasher — OZtronic</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2316232e'/%3E%3Cpath d='M36 8 L18 36 h11 L26 56 L46 26 H34 Z' fill='%23ffc21a'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='47' fill='%2316232e'/%3E%3Cpath d='M56 10 L26 57 L45 57 L40 90 L76 40 L55 40 Z' fill='%23ffc21a'/%3E%3C/svg%3E">
 <style>
-  :root { color-scheme: dark; }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; padding: 24px 14px 48px;
-    background: #0d151c; color: #e8eef3;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-    line-height: 1.55;
-  }
-  .wrap { max-width: 680px; margin: 0 auto; }
-  header { text-align: center; margin-bottom: 8px; }
-  header svg { width: 72px; height: 72px; }
-  h1 { font-size: 26px; margin: 10px 0 2px; color: #fff; }
-  .brand { color: #ffc21a; font-weight: 600; letter-spacing: 2px; font-size: 13px; text-transform: uppercase; }
-  .card {
-    background: #16232e; border: 1px solid #26394a; border-radius: 14px;
-    padding: 22px 24px; margin-top: 22px;
-  }
-  h2 { font-size: 19px; margin: 0 0 10px; color: #fff; }
-  ol { margin: 8px 0 8px 20px; padding: 0; }
-  li { margin: 7px 0; }
-  .note { color: #9db2c1; font-size: 14.5px; }
-  code, .mono {
-    background: #0d151c; border: 1px solid #26394a; border-radius: 6px;
-    padding: 1px 6px; font-family: ui-monospace, Consolas, monospace; font-size: 0.92em;
-  }
-  a { color: #ffc21a; }
-  .install { text-align: center; margin: 20px 0 6px; }
-  esp-web-install-button button[slot="activate"] {
-    background: #ffc21a; color: #16232e; border: 0; border-radius: 10px;
-    font-size: 18px; font-weight: 700; padding: 14px 38px; cursor: pointer;
-  }
-  esp-web-install-button button[slot="activate"]:hover { background: #ffd34d; }
-  esp-web-install-button [slot="unsupported"], esp-web-install-button [slot="not-allowed"] {
-    color: #ff9d9d; font-size: 14.5px;
-  }
-  hr.sep { border: 0; border-top: 1px solid #26394a; margin: 30px 0 0; }
-  footer { text-align: center; color: #5a6a76; font-size: 13px; margin-top: 26px; }
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{font-family:system-ui,Arial,sans-serif;background:linear-gradient(180deg,#dbe5ee,#eef2f5);background-attachment:fixed;color:#222;margin:0}
+header{position:relative;background:linear-gradient(90deg,#2ea88a,#1f7a9e 45%,#5b4bc4);color:#fff;text-align:center;padding:24px 14px 26px;box-shadow:0 4px 14px rgba(31,122,158,.35)}
+header .row{display:flex;align-items:center;justify-content:center;gap:14px}
+header h1{font-size:29px;margin:0;line-height:1}
+header .sub{font-size:13px;letter-spacing:5px;margin-top:5px}
+main{max-width:640px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid #dde5ec;border-radius:16px;box-shadow:0 2px 10px rgba(20,40,60,.07);padding:16px 18px;margin-bottom:16px}
+.card h2{font-size:17px;font-weight:800;margin:0 0 4px}.card h2::before{content:'';display:inline-block;width:4px;height:16px;border-radius:2px;background:linear-gradient(180deg,#2ea88a,#5b4bc4);margin-right:8px;vertical-align:-2px}
+.card p{margin:0 0 4px;color:#444;font-size:14px;line-height:1.5}
+.card .hint{font-size:13px;color:#6a7683;line-height:1.5;margin-top:10px}
+.card ol{margin:8px 0 8px 20px;padding:0}
+.card li{margin:7px 0;color:#444;font-size:14px;line-height:1.5}
+button{background:#f2f5f7;color:#33414f;border:1px solid #d5dbe1;border-radius:8px;padding:10px 14px;font-size:14px;margin:0 6px 6px 0;cursor:pointer}
+button.pri{background:linear-gradient(90deg,#2ea88a,#1f7a9e);color:#fff;border-color:transparent;box-shadow:0 2px 6px rgba(31,122,158,.35)}
+button:active{filter:brightness(1.07)}
+code,.mono{background:#eef3f6;border:1px solid #c9d2da;border-radius:6px;padding:1px 6px;font-family:ui-monospace,Consolas,monospace;font-size:.92em;color:#222}
+a{color:#1f7a9e}
+.install{text-align:center;margin:18px 0 8px}
+esp-web-install-button button[slot="activate"]{background:linear-gradient(90deg,#2ea88a,#1f7a9e);color:#fff;border-color:transparent;box-shadow:0 2px 6px rgba(31,122,158,.35);border-radius:8px;padding:13px 30px;font-size:16px;font-weight:700;cursor:pointer}
+esp-web-install-button button[slot="activate"]:active{filter:brightness(1.07)}
+esp-web-install-button [slot="unsupported"],esp-web-install-button [slot="not-allowed"]{display:block;background:#fbe3e3;color:#a33333;border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.5}
+footer{max-width:640px;margin:0 auto;padding:0 16px 20px;font-size:12px;color:#8a95a1;text-align:center}
 </style>
 </head>
 <body>
-<div class="wrap">
-
-<header>
-  <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#16232e" stroke="#26394a" stroke-width="2"/><path d="M36 8 L18 36 h11 L26 56 L46 26 H34 Z" fill="#ffc21a"/></svg>
-  <h1>CamTrigger Web Flasher</h1>
-  <div class="brand">OZtronic</div>
-</header>
+<header><div class="row">
+<svg viewBox="0 0 48 48" width="52" height="52" fill="none"><circle cx="24" cy="24" r="15.5" stroke="#fff" stroke-width="3.2"/><path d="M26.5 11 L14.5 27.5 h6 L20.5 37 L33 19.5 h-6.5 z" fill="#fff"/><circle cx="35" cy="13" r="2.3" fill="#fff"/><circle cx="13" cy="35" r="2.3" fill="#fff"/></svg>
+<div style="text-align:left"><h1>CamTrigger</h1><div class="sub">WEB FLASHER · OZTRONIC</div><div class="sub">FIRMWARE 1.7.17</div></div>
+</div></header>
+<main>
 
 <div class="card" lang="pl">
   <h2>Wgraj firmware z przeglądarki — bez instalowania czegokolwiek</h2>
@@ -73,13 +59,11 @@
       <span slot="not-allowed">Wgrywanie działa tylko przez HTTPS albo localhost — otwórz stronę z adresu oztronic.github.io.</span>
     </esp-web-install-button>
   </div>
-  <p class="note">Uwagi: pierwsze wgranie tą drogą stawia moduł od zera, jak nowy — kasuje ustawienia
+  <p class="hint">Uwagi: pierwsze wgranie tą drogą stawia moduł od zera, jak nowy — kasuje ustawienia
   i parowanie z kamerą. Kolejne aktualizacje robi się już z panelu modułu (karta „Aktualizacja”),
   bez kabla i bez utraty parowania. Jeśli moduł nie pojawi się na liście portów, przytrzymaj
   przycisk BOOT na module podczas podłączania kabla.</p>
 </div>
-
-<hr class="sep">
 
 <div class="card" lang="en">
   <h2>Flash the firmware from your browser — nothing to install</h2>
@@ -100,16 +84,15 @@
       <span slot="not-allowed">Flashing works only over HTTPS or localhost — open this page from oztronic.github.io.</span>
     </esp-web-install-button>
   </div>
-  <p class="note">Notes: the first flash this way sets the module up from scratch, like new — it erases
+  <p class="hint">Notes: the first flash this way sets the module up from scratch, like new — it erases
   the settings and the camera pairing. Later updates are done from the module's own panel
   (the “Update” tab), with no cable and no loss of pairing. If the module does not show up
   in the port list, hold the BOOT button on the module while plugging in the cable.</p>
 </div>
 
+</main>
 <footer>© 2026 OZtronic · CamTrigger is an independent product; camera names are used only to describe compatibility.<br>
 <a href="https://github.com/OZtronic/camtrigger">github.com/OZtronic/camtrigger</a></footer>
-
-</div>
 <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js"></script>
 </body>
 </html>
