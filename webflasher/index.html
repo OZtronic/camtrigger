@@ -27,6 +27,7 @@ button:active{filter:brightness(1.07)}
 code,.mono{background:#eef3f6;border:1px solid #c9d2da;border-radius:6px;padding:1px 6px;font-family:ui-monospace,Consolas,monospace;font-size:.92em;color:#222}
 a{color:#1f7a9e}
 .install{text-align:center;margin:18px 0 8px}
+select.wybor-plytki{margin-top:6px;padding:10px 12px;font-size:15px;border:1px solid #c9d2da;border-radius:8px;background:#fff;color:#222;width:min(340px,100%);cursor:pointer}
 esp-web-install-button button[slot="activate"]{background:linear-gradient(90deg,#2ea88a,#1f7a9e);color:#fff;border-color:transparent;box-shadow:0 2px 6px rgba(31,122,158,.35);border-radius:8px;padding:13px 30px;font-size:16px;font-weight:700;cursor:pointer}
 esp-web-install-button button[slot="activate"]:active{filter:brightness(1.07)}
 esp-web-install-button [slot="unsupported"],esp-web-install-button [slot="not-allowed"]{display:block;background:#fbe3e3;color:#a33333;border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.5}
@@ -36,7 +37,7 @@ footer{max-width:640px;margin:0 auto;padding:0 16px 20px;font-size:12px;color:#8
 <body>
 <header><div class="row">
 <svg viewBox="0 0 48 48" width="52" height="52" fill="none"><circle cx="24" cy="24" r="15.5" stroke="#fff" stroke-width="3.2"/><path d="M26.5 11 L14.5 27.5 h6 L20.5 37 L33 19.5 h-6.5 z" fill="#fff"/><circle cx="35" cy="13" r="2.3" fill="#fff"/><circle cx="13" cy="35" r="2.3" fill="#fff"/></svg>
-<div style="text-align:left"><h1>CamTrigger</h1><div class="sub">WEB FLASHER · OZTRONIC</div><div class="sub">C3: FIRMWARE 1.7.22 · WROOM: 1.7.23</div></div>
+<div style="text-align:left"><h1>CamTrigger</h1><div class="sub">WEB FLASHER · OZTRONIC</div><div class="sub">FIRMWARE 1.7.29</div></div>
 </div></header>
 <main>
 
@@ -44,26 +45,21 @@ footer{max-width:640px;margin:0 auto;padding:0 16px 20px;font-size:12px;color:#8
   <h2>Wgraj firmware z przeglądarki — bez instalowania czegokolwiek</h2>
   <p>Ta strona wgrywa firmware <b>CamTrigger</b> na moduł prosto z przeglądarki.
   Nie musisz pobierać plików ani instalować żadnych programów. Firmware działa
-  na dwóch płytkach — <b>wybierz przycisk dla SWOJEJ płytki</b> (build dla drugiej
+  na kilku płytkach — <b>wybierz z listy SWOJĄ płytkę</b> (build dla innej
   płytki na Twojej nie wstanie):</p>
   <ol>
     <li>Podłącz moduł kablem USB do komputera.</li>
     <li>Otwórz tę stronę w przeglądarce <b>Chrome</b>, <b>Edge</b> albo <b>Opera</b> na komputerze
         (Firefox, Safari i telefon nie zadziałają — nie udostępniają stronom portu USB).</li>
-    <li>Kliknij przycisk swojej płytki poniżej, wybierz z listy port modułu i poczekaj na koniec wgrywania.</li>
+    <li>Wybierz poniżej swoją płytkę z listy, kliknij „Zainstaluj”, wskaż port modułu i poczekaj na koniec wgrywania.</li>
     <li>Po wgraniu moduł zgłosi sieć WiFi <b>CamTrigger-XXXX</b> (hasło: <span class="mono">camtrigger</span>).
         Połącz się z nią i otwórz panel: <span class="mono">http://10.0.0.1</span>.</li>
   </ol>
   <div class="install">
-    <p style="margin-bottom:6px"><b>ESP32-C3 Super Mini</b> — płytka główna, firmware 1.7.23:</p>
+    <p style="margin-bottom:10px"><label><b>Twoja płytka:</b><br>
+    <select class="wybor-plytki" aria-label="Wybór płytki"></select></label></p>
     <esp-web-install-button manifest="manifest.json">
-      <button slot="activate">Zainstaluj CamTrigger 1.7.22 (ESP32-C3)</button>
-      <span slot="unsupported">Ta przeglądarka nie obsługuje wgrywania przez USB. Otwórz stronę w Chrome, Edge albo Operze na komputerze.</span>
-      <span slot="not-allowed">Wgrywanie działa tylko przez HTTPS albo localhost — otwórz stronę z adresu oztronic.github.io.</span>
-    </esp-web-install-button>
-    <p style="margin:14px 0 6px"><b>ESP32-WROOM DevKit</b> — klasyczne ESP32 (port), firmware 1.7.23-WROOM:</p>
-    <esp-web-install-button manifest="manifest-wroom.json">
-      <button slot="activate">Zainstaluj CamTrigger 1.7.23 (ESP32-WROOM)</button>
+      <button slot="activate" data-prefix="Zainstaluj">Zainstaluj CamTrigger 1.7.29 (ESP32-C3)</button>
       <span slot="unsupported">Ta przeglądarka nie obsługuje wgrywania przez USB. Otwórz stronę w Chrome, Edge albo Operze na komputerze.</span>
       <span slot="not-allowed">Wgrywanie działa tylko przez HTTPS albo localhost — otwórz stronę z adresu oztronic.github.io.</span>
     </esp-web-install-button>
@@ -77,27 +73,22 @@ footer{max-width:640px;margin:0 auto;padding:0 16px 20px;font-size:12px;color:#8
 <div class="card" lang="en">
   <h2>Flash the firmware from your browser — nothing to install</h2>
   <p>This page flashes the <b>CamTrigger</b> firmware onto a module straight from
-  your browser. No downloads, no tools to install. The firmware runs on two
-  boards — <b>pick the button for YOUR board</b> (a build for the other board
+  your browser. No downloads, no tools to install. The firmware runs on several
+  boards — <b>pick YOUR board from the list</b> (a build for another board
   will not start on yours):</p>
   <ol>
     <li>Connect the module to your computer with a USB cable.</li>
     <li>Open this page in <b>Chrome</b>, <b>Edge</b> or <b>Opera</b> on a computer
         (Firefox, Safari and phones will not work — they do not give web pages access to USB ports).</li>
-    <li>Click your board's button below, pick the module's port from the list and wait until flashing finishes.</li>
+    <li>Pick your board from the list below, click “Install”, choose the module's port and wait until flashing finishes.</li>
     <li>After flashing, the module advertises a WiFi network <b>CamTrigger-XXXX</b> (password: <span class="mono">camtrigger</span>).
         Join it and open the panel: <span class="mono">http://10.0.0.1</span>.</li>
   </ol>
   <div class="install">
-    <p style="margin-bottom:6px"><b>ESP32-C3 Super Mini</b> — the main board, firmware 1.7.23:</p>
+    <p style="margin-bottom:10px"><label><b>Your board:</b><br>
+    <select class="wybor-plytki" aria-label="Board selection"></select></label></p>
     <esp-web-install-button manifest="manifest.json">
-      <button slot="activate">Install CamTrigger 1.7.22 (ESP32-C3)</button>
-      <span slot="unsupported">This browser cannot flash over USB. Please open this page in Chrome, Edge or Opera on a computer.</span>
-      <span slot="not-allowed">Flashing works only over HTTPS or localhost — open this page from oztronic.github.io.</span>
-    </esp-web-install-button>
-    <p style="margin:14px 0 6px"><b>ESP32-WROOM DevKit</b> — the original ESP32 (port), firmware 1.7.23-WROOM:</p>
-    <esp-web-install-button manifest="manifest-wroom.json">
-      <button slot="activate">Install CamTrigger 1.7.23 (ESP32-WROOM)</button>
+      <button slot="activate" data-prefix="Install">Install CamTrigger 1.7.29 (ESP32-C3)</button>
       <span slot="unsupported">This browser cannot flash over USB. Please open this page in Chrome, Edge or Opera on a computer.</span>
       <span slot="not-allowed">Flashing works only over HTTPS or localhost — open this page from oztronic.github.io.</span>
     </esp-web-install-button>
@@ -111,6 +102,39 @@ footer{max-width:640px;margin:0 auto;padding:0 16px 20px;font-size:12px;color:#8
 </main>
 <footer>© 2026 OZtronic · CamTrigger is an independent product; camera names are used only to describe compatibility.<br>
 <a href="https://github.com/OZtronic/camtrigger">github.com/OZtronic/camtrigger</a></footer>
+<script>
+// Lista płytek: dopisanie kolejnej płytki = jedna linijka tutaj
+// (opcja sama pojawi się na listach PL i EN, a przycisk zmieni manifest i podpis).
+var PLYTKI = [
+  { wartosc: 'c3',    nazwa: 'ESP32-C3 (Super Mini)', manifest: 'manifest.json',       podpis: 'CamTrigger 1.7.29 (ESP32-C3)' },
+  { wartosc: 'wroom', nazwa: 'ESP32-WROOM (DevKit)',  manifest: 'manifest-wroom.json', podpis: 'CamTrigger 1.7.29 (ESP32-WROOM)' }
+];
+(function () {
+  var wybory = document.querySelectorAll('select.wybor-plytki');
+  var przyciski = document.querySelectorAll('esp-web-install-button');
+  function ustaw(wartosc) {
+    var p = null;
+    PLYTKI.forEach(function (x) { if (x.wartosc === wartosc) p = x; });
+    if (!p) p = PLYTKI[0];
+    wybory.forEach(function (sel) { sel.value = p.wartosc; });
+    przyciski.forEach(function (b) {
+      b.setAttribute('manifest', p.manifest);
+      var btn = b.querySelector('button[slot="activate"]');
+      if (btn) btn.textContent = btn.getAttribute('data-prefix') + ' ' + p.podpis;
+    });
+  }
+  wybory.forEach(function (sel) {
+    PLYTKI.forEach(function (p) {
+      var o = document.createElement('option');
+      o.value = p.wartosc;
+      o.textContent = p.nazwa;
+      sel.appendChild(o);
+    });
+    sel.addEventListener('change', function () { ustaw(sel.value); });
+  });
+  ustaw('c3');
+})();
+</script>
 <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js"></script>
 </body>
 </html>
