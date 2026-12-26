@@ -13,7 +13,7 @@ Fernsteuerung aus. Ab v1.7.14 ändern Sie auch die Kameraeinstellungen
 
 Ein Produkt der Marke **OZtronic**.
 
-## Was es kann (v1.7.20)
+## Was es kann (v1.7.21)
 
 - Kopplung mit der Kamera über das Web-Panel (Bonding — die Kopplung wird dauerhaft gespeichert),
 - findet die Kamera selbst und verbindet sich nach jedem Einschalten
@@ -65,13 +65,9 @@ Ein Produkt der Marke **OZtronic**.
 | ![Informationen zum Modul](screenshots/panel-info.png) | ![FAQ](screenshots/panel-faq.png) |
 | ![Registerkarte Abmelden](screenshots/panel-wyloguj.png) | |
 
-![Kamerastatus in der Brille — Betaflight OSD](screenshots/osd-gogle.jpg)
-
-*Kamerastatus in der Brille — Betaflight OSD*
-
 ## Updates
 
-Für das Update genügt **eine Datei**: `camtrigger-webflasher-1.7.20.bin`
+Für das Update genügt **eine Datei**: `camtrigger-webflasher-1.7.21.bin`
 aus dem Verzeichnis `firmware/` dieses Repositorys (die Zahl im Dateinamen ist
 die Firmware-Version). Laden Sie sie herunter und spielen Sie sie im Panel
 des Moduls ein (Registerkarte „Aktualisierung") — die Kopplung mit der Kamera
@@ -91,7 +87,7 @@ ohne Installation.
 Ausnahme für Fortgeschrittene: die erste Installation eines leeren Moduls oder
 ein Modul, das nicht reagiert. Das vollständige Image für esptool liegt
 separat im Verzeichnis `firmware/esptool/`
-(`camtrigger-full-0x0-1.7.20.bin`, Adresse 0x0). Hinweis: Das vollständige Image
+(`camtrigger-full-0x0-1.7.21.bin`, Adresse 0x0). Hinweis: Das vollständige Image
 löscht den Speicher des Moduls, einschließlich der Kopplung mit der Kamera.
 Im Alltag wird diese Datei nicht benötigt.
 

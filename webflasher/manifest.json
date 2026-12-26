@@ -5,11 +5,11 @@
    "parts": [
     {
      "offset": 0,
-     "path": "../firmware/esptool/camtrigger-full-0x0-1.7.20.bin"
+     "path": "../firmware/esptool/camtrigger-full-0x0-1.7.21.bin"
     }
    ]
   }
  ],
  "name": "CamTrigger",
- "version": "1.7.20"
+ "version": "1.7.21"
 }
