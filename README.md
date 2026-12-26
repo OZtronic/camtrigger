@@ -12,7 +12,7 @@ you can also change the camera settings from the panel.
 
 An **OZtronic** brand product.
 
-## What it does (v1.7.21)
+## What it does (v1.7.22)
 
 - pairing with the camera from the web panel (bonding — the pairing is stored permanently),
 - finds the camera by itself and connects to it after every power-up
@@ -66,7 +66,7 @@ An **OZtronic** brand product.
 
 ## Updates
 
-Updating takes **one file**: `camtrigger-webflasher-1.7.21.bin`
+Updating takes **one file**: `camtrigger-webflasher-1.7.22.bin`
 from the `firmware/` directory of this repository (the number in the file
 name is the firmware version). Download it and upload it in the module's
 panel (the "Update" tab) — the pairing with the camera is preserved.
@@ -85,7 +85,7 @@ computer and click "Install". No downloads, nothing to install.
 Exception for advanced users: the first installation of a blank module, or
 a module that does not respond. The full image for esptool is kept
 separately, in the `firmware/esptool/` directory
-(`camtrigger-full-0x0-1.7.21.bin`, address 0x0). Note: the full image
+(`camtrigger-full-0x0-1.7.22.bin`, address 0x0). Note: the full image
 erases the module's memory, including the pairing with the camera.
 This file is not needed day to day.
 
