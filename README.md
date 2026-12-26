@@ -77,6 +77,11 @@ You will find the changelog in the **Releases** tab.
 Do not upload the `camtrigger-webflasher` file with esptool — it is
 intended only for updating through the panel.
 
+**First installation (recommended):** flash the module straight from your
+browser with the [CamTrigger Web Flasher](https://oztronic.github.io/camtrigger/webflasher/) —
+connect the module by USB, open the page in Chrome, Edge or Opera on a
+computer and click "Install". No downloads, nothing to install.
+
 Exception for advanced users: the first installation of a blank module, or
 a module that does not respond. The full image for esptool is kept
 separately, in the `firmware/esptool/` directory

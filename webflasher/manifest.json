@@ -1,0 +1,1 @@
+{"builds":[{"chipFamily":"ESP32-C3","parts":[{"offset":0,"path":"../firmware/esptool/camtrigger-full-0x0-1.7.16.bin"}]}],"name":"CamTrigger","version":"1.7.16"}

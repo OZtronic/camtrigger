@@ -78,6 +78,12 @@ bleibt erhalten. Die Änderungen finden Sie in der Registerkarte **Releases**.
 Spielen Sie die Datei `camtrigger-webflasher` nicht mit esptool ein — sie ist
 ausschließlich für das Update über das Panel bestimmt.
 
+**Erste Installation (empfohlen):** Spielen Sie die Firmware direkt aus dem
+Browser mit dem [CamTrigger Web Flasher](https://oztronic.github.io/camtrigger/webflasher/)
+ein — Modul per USB anschließen, die Seite in Chrome, Edge oder Opera auf
+einem Computer öffnen und auf „Installieren" klicken. Ohne Downloads und
+ohne Installation.
+
 Ausnahme für Fortgeschrittene: die erste Installation eines leeren Moduls oder
 ein Modul, das nicht reagiert. Das vollständige Image für esptool liegt
 separat im Verzeichnis `firmware/esptool/`
