@@ -16,7 +16,7 @@ Ein Produkt der Marke **OZtronic**.
 ## Unterstützte Boards
 
 Dieselbe Firmware läuft auf zwei Boards — das Panel zeigt das Board neben
-der Version (z. B. `FW 1.7.24-C3`), und Updates sind board-bewusst: Ein
+der Version (z. B. `FW 1.7.25-C3`), und Updates sind board-bewusst: Ein
 Modul sieht und installiert ausschließlich die Datei für **sein eigenes**
 Board.
 
@@ -40,7 +40,7 @@ das andere Board startet auf Ihrem nicht. Der eingebaute Updater im
 Panel schützt Sie (er bietet nur die Datei Ihres Boards an), aber ein
 manuelles Hochladen der falschen Datei bedeutet erneutes Flashen über USB.
 
-## Was es kann (v1.7.24)
+## Was es kann (v1.7.25)
 
 - Kopplung mit der Kamera über das Web-Panel (Bonding — die Kopplung wird dauerhaft gespeichert),
 - findet die Kamera selbst und verbindet sich nach jedem Einschalten
@@ -94,7 +94,7 @@ manuelles Hochladen der falschen Datei bedeutet erneutes Flashen über USB.
 
 ## Updates
 
-Für das Update genügt **eine Datei**: `camtrigger-ota-1.7.24.bin`
+Für das Update genügt **eine Datei**: `camtrigger-ota-1.7.25.bin`
 aus dem Verzeichnis `firmware/` dieses Repositorys (die Zahl im Dateinamen ist
 die Firmware-Version). Laden Sie sie herunter und spielen Sie sie im Panel
 des Moduls ein (Registerkarte „Aktualisierung") — die Kopplung mit der Kamera
@@ -120,7 +120,7 @@ ohne Installation.
 Ausnahme für Fortgeschrittene: die erste Installation eines leeren Moduls oder
 ein Modul, das nicht reagiert. Das vollständige Image für esptool liegt
 separat im Verzeichnis `firmware/esptool/`
-(`camtrigger-full-0x0-1.7.24.bin`, Adresse 0x0). Hinweis: Das vollständige Image
+(`camtrigger-full-0x0-1.7.25.bin`, Adresse 0x0). Hinweis: Das vollständige Image
 löscht den Speicher des Moduls, einschließlich der Kopplung mit der Kamera.
 Im Alltag wird diese Datei nicht benötigt.
 
