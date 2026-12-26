@@ -201,6 +201,8 @@ to the camera (about 3 cm by design).
 
 Die CamTrigger-Firmware laden Sie **kostenlos** herunter und können sie auf Ihre eigene ESP32-C3-Platine spielen — die Anleitungen stehen in diesem Repository, und weitere Updates lädt das Modul danach selbst über das Panel. Wer eine fertige Lösung bevorzugt, kann ein **OZtronic-Set** kaufen: montierte Platine, Gehäuse, Kabel und Support. Beide Wege sind bei uns willkommen — wir kämpfen nicht gegen Bastler, wir sind selbst daraus hervorgegangen.
 
+Das Projekt entsteht als Hobby, die Firmware ist und bleibt kostenlos. Wenn Sie sich an den nächsten Prototypen beteiligen möchten: ko-fi.com/fpvtaxi
+
 Bedingungen für die Nutzung der Firmware (vollständiger Text: [FIRMWARE-LICENSE.md](FIRMWARE-LICENSE.md)):
 
 - der Quellcode wird **nicht veröffentlicht** und bleibt Eigentum von OZtronic;

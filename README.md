@@ -191,6 +191,8 @@ possible with the rest of the onboard electronics (RC receiver, GPS).
 
 You can download the CamTrigger firmware **for free** and flash it to your own ESP32-C3 board — the instructions are in this repository, and afterwards the module downloads further updates by itself from the panel. If you prefer a ready-made solution, you can buy an **OZtronic kit**: an assembled board, case, cable and support. Both paths are welcome with us — we don't fight DIY builders, we grew out of that ourselves.
 
+The project is a hobby effort and the firmware is and will stay free. If you'd like to chip in for the next prototypes: ko-fi.com/fpvtaxi
+
 Terms of use for the firmware (full text: [FIRMWARE-LICENSE.md](FIRMWARE-LICENSE.md)):
 
 - the source code **is not published** and remains the property of OZtronic;
