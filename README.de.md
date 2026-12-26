@@ -13,6 +13,33 @@ Fernsteuerung aus. Ab v1.7.14 ändern Sie auch die Kameraeinstellungen
 
 Ein Produkt der Marke **OZtronic**.
 
+## Unterstützte Boards
+
+Dieselbe Firmware läuft auf zwei Boards — das Panel zeigt das Board neben
+der Version (z. B. `FW 1.7.23-C3`), und Updates sind board-bewusst: Ein
+Modul sieht und installiert ausschließlich die Datei für **sein eigenes**
+Board.
+
+| Board | Status | Update-Datei (Panel / OTA) | Erstes Flashen (USB) |
+|---|---|---|---|
+| **ESP32-C3 Super Mini** | Haupt-Board, vollständig getestet | `camtrigger-ota-<version>.bin` | Web Flasher oder `firmware/esptool/camtrigger-full-0x0-<version>.bin` |
+| **ESP32-WROOM DevKit** (klassischer ESP32) | Port, live getestet am 2026-12-26 | `camtrigger-wroom-ota-<version>.bin` | Web Flasher (WROOM-Taste) oder `firmware/esptool/camtrigger-wroom-full-0x0-<version>.bin` |
+
+Die wichtigsten Unterschiede:
+
+| | ESP32-C3 Super Mini | ESP32-WROOM DevKit |
+|---|---|---|
+| MSP-Verkabelung | TX = GPIO4, RX = GPIO5 | TX = GPIO16, RX = GPIO17 |
+| BOOT-Taste (Panel) | GPIO9 | GPIO0 |
+| Status-LED | RGB-LED auf dem Board — Zustände in Farbe | eingebaute einfarbige LED — dieselben Zustände als Blink- und Pulsrhythmen |
+| Bluetooth | BLE 5.0 | BLE 4.2 |
+| USB | natives USB | USB-UART-Brückenchip auf dem Board |
+
+⚠️ **Laden Sie immer die Datei für IHR Board herunter.** Ein Build für
+das andere Board startet auf Ihrem nicht. Der eingebaute Updater im
+Panel schützt Sie (er bietet nur die Datei Ihres Boards an), aber ein
+manuelles Hochladen der falschen Datei bedeutet erneutes Flashen über USB.
+
 ## Was es kann (v1.7.22)
 
 - Kopplung mit der Kamera über das Web-Panel (Bonding — die Kopplung wird dauerhaft gespeichert),
@@ -72,6 +99,12 @@ aus dem Verzeichnis `firmware/` dieses Repositorys (die Zahl im Dateinamen ist
 die Firmware-Version). Laden Sie sie herunter und spielen Sie sie im Panel
 des Moduls ein (Registerkarte „Aktualisierung") — die Kopplung mit der Kamera
 bleibt erhalten. Die Änderungen finden Sie in der Registerkarte **Releases**.
+
+Ab v1.7.23 trägt die Update-Datei den Namen des Boards:
+`camtrigger-ota-<version>.bin` für den ESP32-C3 oder
+`camtrigger-wroom-ota-<version>.bin` für den ESP32-WROOM — siehe
+**Unterstützte Boards** oben, und wählen Sie immer die Datei für
+**Ihr** Board.
 
 📄 Schritt-für-Schritt-Anleitung: [instrukcja-ota.pdf](docs/instrukcja-ota.pdf)
 

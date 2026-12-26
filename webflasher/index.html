@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>CamTrigger Web Flasher — OZtronic</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='47' fill='%2316232e'/%3E%3Cpath d='M56 10 L26 57 L45 57 L40 90 L76 40 L55 40 Z' fill='%23ffc21a'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%2316232e'/%3E%3Ccircle cx='50' cy='50' r='29' fill='none' stroke='%23ffc21a' stroke-width='6'/%3E%3Cpath d='M56 24 L35 55 L47 55 L43 78 L67 45 L54 45 Z' fill='%23ffc21a'/%3E%3Ccircle cx='75' cy='31' r='5' fill='%23ffc21a'/%3E%3Ccircle cx='25' cy='71' r='5' fill='%23ffc21a'/%3E%3C/svg%3E">
 <style>
 :root{color-scheme:light}
 *{box-sizing:border-box}
@@ -36,25 +36,34 @@ footer{max-width:640px;margin:0 auto;padding:0 16px 20px;font-size:12px;color:#8
 <body>
 <header><div class="row">
 <svg viewBox="0 0 48 48" width="52" height="52" fill="none"><circle cx="24" cy="24" r="15.5" stroke="#fff" stroke-width="3.2"/><path d="M26.5 11 L14.5 27.5 h6 L20.5 37 L33 19.5 h-6.5 z" fill="#fff"/><circle cx="35" cy="13" r="2.3" fill="#fff"/><circle cx="13" cy="35" r="2.3" fill="#fff"/></svg>
-<div style="text-align:left"><h1>CamTrigger</h1><div class="sub">WEB FLASHER · OZTRONIC</div><div class="sub">FIRMWARE 1.7.22</div></div>
+<div style="text-align:left"><h1>CamTrigger</h1><div class="sub">WEB FLASHER · OZTRONIC</div><div class="sub">C3: FIRMWARE 1.7.22 · WROOM: 1.7.23</div></div>
 </div></header>
 <main>
 
 <div class="card" lang="pl">
   <h2>Wgraj firmware z przeglądarki — bez instalowania czegokolwiek</h2>
-  <p>Ta strona wgrywa firmware <b>CamTrigger 1.7.22</b> na moduł ESP32-C3 prosto
-  z przeglądarki. Nie musisz pobierać plików ani instalować żadnych programów.</p>
+  <p>Ta strona wgrywa firmware <b>CamTrigger</b> na moduł prosto z przeglądarki.
+  Nie musisz pobierać plików ani instalować żadnych programów. Firmware działa
+  na dwóch płytkach — <b>wybierz przycisk dla SWOJEJ płytki</b> (build dla drugiej
+  płytki na Twojej nie wstanie):</p>
   <ol>
     <li>Podłącz moduł kablem USB do komputera.</li>
     <li>Otwórz tę stronę w przeglądarce <b>Chrome</b>, <b>Edge</b> albo <b>Opera</b> na komputerze
         (Firefox, Safari i telefon nie zadziałają — nie udostępniają stronom portu USB).</li>
-    <li>Kliknij <b>„Zainstaluj”</b> poniżej, wybierz z listy port modułu i poczekaj na koniec wgrywania.</li>
+    <li>Kliknij przycisk swojej płytki poniżej, wybierz z listy port modułu i poczekaj na koniec wgrywania.</li>
     <li>Po wgraniu moduł zgłosi sieć WiFi <b>CamTrigger-XXXX</b> (hasło: <span class="mono">camtrigger</span>).
         Połącz się z nią i otwórz panel: <span class="mono">http://10.0.0.1</span>.</li>
   </ol>
   <div class="install">
+    <p style="margin-bottom:6px"><b>ESP32-C3 Super Mini</b> — płytka główna, firmware 1.7.22:</p>
     <esp-web-install-button manifest="manifest.json">
-      <button slot="activate">Zainstaluj CamTrigger 1.7.22</button>
+      <button slot="activate">Zainstaluj CamTrigger 1.7.22 (ESP32-C3)</button>
+      <span slot="unsupported">Ta przeglądarka nie obsługuje wgrywania przez USB. Otwórz stronę w Chrome, Edge albo Operze na komputerze.</span>
+      <span slot="not-allowed">Wgrywanie działa tylko przez HTTPS albo localhost — otwórz stronę z adresu oztronic.github.io.</span>
+    </esp-web-install-button>
+    <p style="margin:14px 0 6px"><b>ESP32-WROOM DevKit</b> — klasyczne ESP32 (port), firmware 1.7.23-WROOM:</p>
+    <esp-web-install-button manifest="manifest-wroom.json">
+      <button slot="activate">Zainstaluj CamTrigger 1.7.23 (ESP32-WROOM)</button>
       <span slot="unsupported">Ta przeglądarka nie obsługuje wgrywania przez USB. Otwórz stronę w Chrome, Edge albo Operze na komputerze.</span>
       <span slot="not-allowed">Wgrywanie działa tylko przez HTTPS albo localhost — otwórz stronę z adresu oztronic.github.io.</span>
     </esp-web-install-button>
@@ -67,19 +76,28 @@ footer{max-width:640px;margin:0 auto;padding:0 16px 20px;font-size:12px;color:#8
 
 <div class="card" lang="en">
   <h2>Flash the firmware from your browser — nothing to install</h2>
-  <p>This page flashes the <b>CamTrigger 1.7.22</b> firmware onto an ESP32-C3 module
-  straight from your browser. No downloads, no tools to install.</p>
+  <p>This page flashes the <b>CamTrigger</b> firmware onto a module straight from
+  your browser. No downloads, no tools to install. The firmware runs on two
+  boards — <b>pick the button for YOUR board</b> (a build for the other board
+  will not start on yours):</p>
   <ol>
     <li>Connect the module to your computer with a USB cable.</li>
     <li>Open this page in <b>Chrome</b>, <b>Edge</b> or <b>Opera</b> on a computer
         (Firefox, Safari and phones will not work — they do not give web pages access to USB ports).</li>
-    <li>Click <b>“Install”</b> below, pick the module's port from the list and wait until flashing finishes.</li>
+    <li>Click your board's button below, pick the module's port from the list and wait until flashing finishes.</li>
     <li>After flashing, the module advertises a WiFi network <b>CamTrigger-XXXX</b> (password: <span class="mono">camtrigger</span>).
         Join it and open the panel: <span class="mono">http://10.0.0.1</span>.</li>
   </ol>
   <div class="install">
+    <p style="margin-bottom:6px"><b>ESP32-C3 Super Mini</b> — the main board, firmware 1.7.22:</p>
     <esp-web-install-button manifest="manifest.json">
-      <button slot="activate">Install CamTrigger 1.7.22</button>
+      <button slot="activate">Install CamTrigger 1.7.22 (ESP32-C3)</button>
+      <span slot="unsupported">This browser cannot flash over USB. Please open this page in Chrome, Edge or Opera on a computer.</span>
+      <span slot="not-allowed">Flashing works only over HTTPS or localhost — open this page from oztronic.github.io.</span>
+    </esp-web-install-button>
+    <p style="margin:14px 0 6px"><b>ESP32-WROOM DevKit</b> — the original ESP32 (port), firmware 1.7.23-WROOM:</p>
+    <esp-web-install-button manifest="manifest-wroom.json">
+      <button slot="activate">Install CamTrigger 1.7.23 (ESP32-WROOM)</button>
       <span slot="unsupported">This browser cannot flash over USB. Please open this page in Chrome, Edge or Opera on a computer.</span>
       <span slot="not-allowed">Flashing works only over HTTPS or localhost — open this page from oztronic.github.io.</span>
     </esp-web-install-button>

@@ -12,6 +12,32 @@ you can also change the camera settings from the panel.
 
 An **OZtronic** brand product.
 
+## Supported boards
+
+The same firmware runs on two boards — the panel shows the board next to
+the version (e.g. `FW 1.7.23-C3`), and updates are board-aware: a module
+only ever sees and installs the file for **its own** board.
+
+| Board | Status | Update file (panel / OTA) | First flash (USB) |
+|---|---|---|---|
+| **ESP32-C3 Super Mini** | main board, fully tested | `camtrigger-ota-<version>.bin` | web flasher or `firmware/esptool/camtrigger-full-0x0-<version>.bin` |
+| **ESP32-WROOM DevKit** (original ESP32) | port, tested live on 2026-12-26 | `camtrigger-wroom-ota-<version>.bin` | web flasher (WROOM button) or `firmware/esptool/camtrigger-wroom-full-0x0-<version>.bin` |
+
+Key differences:
+
+| | ESP32-C3 Super Mini | ESP32-WROOM DevKit |
+|---|---|---|
+| MSP wiring | TX = GPIO4, RX = GPIO5 | TX = GPIO16, RX = GPIO17 |
+| BOOT button (panel) | GPIO9 | GPIO0 |
+| Status LED | RGB LED on the board — states shown in colour | built-in single LED — the same states as blink / pulse patterns |
+| Bluetooth | BLE 5.0 | BLE 4.2 |
+| USB | native USB | USB-UART bridge chip on the board |
+
+⚠️ **Always download the file for YOUR board.** A build for the other
+board will not start on yours. The panel's built-in updater protects you
+(it only offers your board's file), but a manual upload of the wrong
+file means re-flashing over USB.
+
 ## What it does (v1.7.22)
 
 - pairing with the camera from the web panel (bonding — the pairing is stored permanently),
@@ -71,6 +97,11 @@ from the `firmware/` directory of this repository (the number in the file
 name is the firmware version). Download it and upload it in the module's
 panel (the "Update" tab) — the pairing with the camera is preserved.
 You will find the changelog in the **Releases** tab.
+
+From v1.7.23 the update file is named per board: `camtrigger-ota-<version>.bin`
+for the ESP32-C3 or `camtrigger-wroom-ota-<version>.bin` for the
+ESP32-WROOM — see **Supported boards** above and always pick the file
+for **your** board.
 
 📄 Step-by-step guide: [instrukcja-ota.pdf](docs/instrukcja-ota.pdf)
 

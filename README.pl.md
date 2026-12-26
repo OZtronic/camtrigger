@@ -11,6 +11,32 @@ z aparatury. Od v1.7.14 z panelu zmienisz też ustawienia kamery.
 
 Produkt marki **OZtronic**.
 
+## Wspierane płytki
+
+Ten sam firmware działa na dwóch płytkach — panel pokazuje płytkę obok
+wersji (np. `FW 1.7.23-C3`), a aktualizacje są świadome płytki: moduł
+widzi i instaluje wyłącznie plik dla **własnej** płytki.
+
+| Płytka | Status | Plik do aktualizacji (panel / OTA) | Pierwsze wgranie (USB) |
+|---|---|---|---|
+| **ESP32-C3 Super Mini** | płytka główna, w pełni przetestowana | `camtrigger-ota-<wersja>.bin` | web flasher albo `firmware/esptool/camtrigger-full-0x0-<wersja>.bin` |
+| **ESP32-WROOM DevKit** (klasyczne ESP32) | port, przetestowany na żywo 2026-12-26 | `camtrigger-wroom-ota-<wersja>.bin` | web flasher (przycisk WROOM) albo `firmware/esptool/camtrigger-wroom-full-0x0-<wersja>.bin` |
+
+Najważniejsze różnice:
+
+| | ESP32-C3 Super Mini | ESP32-WROOM DevKit |
+|---|---|---|
+| Okablowanie MSP | TX = GPIO4, RX = GPIO5 | TX = GPIO16, RX = GPIO17 |
+| Przycisk BOOT (panel) | GPIO9 | GPIO0 |
+| Dioda statusu | dioda RGB na płytce — stany pokazywane kolorami | wbudowana jednokolorowa LED — te same stany jako rytmy mrugania i pulsowania |
+| Bluetooth | BLE 5.0 | BLE 4.2 |
+| USB | natywne USB | mostek USB-UART na płytce |
+
+⚠️ **Zawsze pobieraj plik dla SWOJEJ płytki.** Build dla drugiej płytki
+na Twojej nie wstanie. Wbudowana aktualizacja z panelu Cię chroni
+(pokazuje tylko plik Twojej płytki), ale ręczne wgranie złego pliku
+oznacza ponowne wgrywanie przez USB.
+
 ## Co potrafi (v1.7.22)
 
 - parowanie z kamerą z panelu web (bonding — parowanie zapisuje się na stałe),
@@ -72,6 +98,11 @@ z katalogu `firmware/` tego repozytorium (numer w nazwie pliku to
 wersja firmware). Pobierz go i wgraj w panelu modułu
 (karta „Aktualizacja") — parowanie z kamerą zostaje zachowane.
 Opis zmian znajdziesz w zakładce **Releases**.
+
+Od v1.7.23 plik do aktualizacji ma nazwę zależną od płytki:
+`camtrigger-ota-<wersja>.bin` dla ESP32-C3 albo
+`camtrigger-wroom-ota-<wersja>.bin` dla ESP32-WROOM — patrz sekcja
+**Wspierane płytki** wyżej i zawsze wybieraj plik dla **swojej** płytki.
 
 📄 Instrukcja krok po kroku: [instrukcja-ota.pdf](docs/instrukcja-ota.pdf)
 
