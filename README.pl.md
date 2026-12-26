@@ -37,7 +37,7 @@ na Twojej nie wstanie. Wbudowana aktualizacja z panelu Cię chroni
 (pokazuje tylko plik Twojej płytki), ale ręczne wgranie złego pliku
 oznacza ponowne wgrywanie przez USB.
 
-## Co potrafi (v1.7.22)
+## Co potrafi (v1.7.23)
 
 - parowanie z kamerą z panelu web (bonding — parowanie zapisuje się na stałe),
 - sam znajduje kamerę i łączy się z nią po każdym włączeniu
@@ -93,7 +93,7 @@ oznacza ponowne wgrywanie przez USB.
 
 ## Aktualizacje
 
-Do aktualizacji służy **jeden plik**: `camtrigger-webflasher-1.7.22.bin`
+Do aktualizacji służy **jeden plik**: `camtrigger-ota-1.7.23.bin`
 z katalogu `firmware/` tego repozytorium (numer w nazwie pliku to
 wersja firmware). Pobierz go i wgraj w panelu modułu
 (karta „Aktualizacja") — parowanie z kamerą zostaje zachowane.
@@ -117,7 +117,7 @@ czegokolwiek.
 
 Wyjątek dla zaawansowanych: pierwsza instalacja pustego modułu albo
 moduł, który nie odpowiada. Pełny obraz dla esptool leży osobno,
-w katalogu `firmware/esptool/` (`camtrigger-full-0x0-1.7.22.bin`,
+w katalogu `firmware/esptool/` (`camtrigger-full-0x0-1.7.23.bin`,
 adres 0x0). Uwaga: pełny obraz kasuje pamięć modułu, w tym
 parowanie z kamerą. Na co dzień ten plik nie jest potrzebny.
 

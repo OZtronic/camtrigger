@@ -40,7 +40,7 @@ das andere Board startet auf Ihrem nicht. Der eingebaute Updater im
 Panel schützt Sie (er bietet nur die Datei Ihres Boards an), aber ein
 manuelles Hochladen der falschen Datei bedeutet erneutes Flashen über USB.
 
-## Was es kann (v1.7.22)
+## Was es kann (v1.7.23)
 
 - Kopplung mit der Kamera über das Web-Panel (Bonding — die Kopplung wird dauerhaft gespeichert),
 - findet die Kamera selbst und verbindet sich nach jedem Einschalten
@@ -94,7 +94,7 @@ manuelles Hochladen der falschen Datei bedeutet erneutes Flashen über USB.
 
 ## Updates
 
-Für das Update genügt **eine Datei**: `camtrigger-webflasher-1.7.22.bin`
+Für das Update genügt **eine Datei**: `camtrigger-ota-1.7.23.bin`
 aus dem Verzeichnis `firmware/` dieses Repositorys (die Zahl im Dateinamen ist
 die Firmware-Version). Laden Sie sie herunter und spielen Sie sie im Panel
 des Moduls ein (Registerkarte „Aktualisierung") — die Kopplung mit der Kamera
@@ -120,7 +120,7 @@ ohne Installation.
 Ausnahme für Fortgeschrittene: die erste Installation eines leeren Moduls oder
 ein Modul, das nicht reagiert. Das vollständige Image für esptool liegt
 separat im Verzeichnis `firmware/esptool/`
-(`camtrigger-full-0x0-1.7.22.bin`, Adresse 0x0). Hinweis: Das vollständige Image
+(`camtrigger-full-0x0-1.7.23.bin`, Adresse 0x0). Hinweis: Das vollständige Image
 löscht den Speicher des Moduls, einschließlich der Kopplung mit der Kamera.
 Im Alltag wird diese Datei nicht benötigt.
 
