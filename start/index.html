@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CamTrigger — instrukcja krok po kroku · OZtronic</title>
-<meta name="description" content="CamTrigger (OZtronic): instrukcja krok po kroku — od wgrania firmware przez programator, parowanie kamery GoPro i podłączenie do Betaflight (MSP), do pierwszego lotu.">
+<meta name="description" content="CamTrigger (OZtronic): instrukcja krok po kroku — od wgrania firmware przez programator i ustawienia sieci domowej, przez podłączenie do Betaflight (MSP) i parowanie kamery GoPro, do pierwszego lotu.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2316232e'/%3E%3Cpath d='M36 8 L18 36 h11 L26 56 L46 27 H34 Z' fill='%23ffc21a'/%3E%3C/svg%3E">
 <style>
   :root{ --ciem:#16232e; --zolt:#ffc21a; --szar:#5a6a76; --tlo:#e9eef2; }
@@ -66,40 +66,15 @@
 </section>
 
 <section class="karta">
-  <h2><span class="nr">2</span> Podłącz moduł</h2>
-  <p>Do samego sterowania kamerą moduł potrzebuje tylko zasilania 5 V i masy — z kontrolera lotu albo z USB (ładowarka, powerbank; nie z portu USB komputera, bo możliwe są wtedy wyraźne opóźnienia panelu). Kamera łączy się z modułem bezprzewodowo, przez Bluetooth. Przewody do kontrolera lotu (MSP) podłączysz w kroku 7 — moduł działa też bez nich.</p>
-</section>
-
-<section class="karta">
-  <h2><span class="nr">3</span> Włącz panel modułu</h2>
+  <h2><span class="nr">2</span> Włącz panel modułu</h2>
+  <p>Do samego sterowania kamerą moduł potrzebuje tylko zasilania 5 V i masy — z kontrolera lotu albo z USB (ładowarka, powerbank; nie z portu USB komputera, bo możliwe są wtedy wyraźne opóźnienia panelu). Kamera łączy się z modułem bezprzewodowo, przez Bluetooth. Przewody do kontrolera lotu (MSP) podłączysz w kroku 5 — moduł działa też bez nich.</p>
   <p class="k"><b>1.</b> Krótko kliknij przycisk <b>BOOT</b> na module. Moduł rozgłosi sieć WiFi <b>CamTrigger-XXXX</b> (XXXX to ostatnie 4 znaki adresu MAC modułu), hasło: <b>camtrigger</b>.</p>
   <p class="k"><b>2.</b> Połącz się z tą siecią telefonem lub komputerem i otwórz w przeglądarce adres <b>http://10.0.0.1</b>.</p>
   <p class="k"><b>3.</b> Zobaczysz panel modułu. Panel gaśnie sam po czasie bezczynności ustawionym w zakładce Radio — włączysz go ponownie przyciskiem BOOT.</p>
 </section>
 
 <section class="karta">
-  <h2><span class="nr">4</span> Sparuj kamerę</h2>
-  <figure class="waska">
-    <img src="../screenshots/panel-kamera.png" alt="Zakładka Kamera w panelu: karta połączenia z kamerą, podświetlony przycisk Skanuj i połącz" loading="lazy">
-    <figcaption>Zakładka Kamera: karta połączenia z kamerą, ekranik kamery i ustawienia formatu. Żółta ramka: przycisk „Skanuj i połącz”.</figcaption>
-  </figure>
-  <p class="k"><b>1.</b> Włącz kamerę i włącz w niej połączenia bezprzewodowe.</p>
-  <p class="k"><b>2.</b> W panelu kliknij <b>„Skanuj i połącz”</b>. Moduł znajdzie kamerę i zacznie parowanie.</p>
-  <p class="k"><b>3.</b> Przy pierwszym połączeniu kamera pokaże kod PIN — wpisz go w panelu. Później wystarczy przycisk <b>„Połącz”</b> — moduł pamięta kamerę.</p>
-  <p>Dioda na module: żółta miga — moduł nie jest sparowany z kamerą; niebieska miga — trwa łączenie; zielona — połączono; czerwona — kamera nagrywa.</p>
-</section>
-
-<section class="karta">
-  <h2><span class="nr">5</span> Steruj kamerą i ustaw format</h2>
-  <figure class="waska">
-    <img src="../screenshots/panel-kamera-dol.png" alt="Dół zakładki Kamera: przyciski trybów i migawki oraz Autotest połączenia, podświetlone żółtymi ramkami" loading="lazy">
-    <figcaption>Dół zakładki Kamera: model kamery, przyciski Uśpij / Wybudź / Autotest i dziennik modułu. Żółte ramki: przyciski trybów z migawką i Autotest.</figcaption>
-  </figure>
-  <p>Ekranik pokazuje na żywo stan kamery: tryb, baterię, czas filmu na karcie i liczbę plików. Przyciskami <b>Wideo / Zdjęcie / Multi</b> zmienisz tryb, a duży przycisk to migawka — start i stop nagrania albo zdjęcie. Z list po prawej ustawisz format kamery: rozdzielczość, klatki, obiektyw i stabilizację — kamera potwierdza każdą zmianę, a panel pokazuje jej prawdziwy stan. <b>Autotest połączenia</b> sprawdza całość krok po kroku, a wynik zobaczysz w dzienniku.</p>
-</section>
-
-<section class="karta">
-  <h2><span class="nr">6</span> Radio i sieć domowa</h2>
+  <h2><span class="nr">3</span> Radio i sieć domowa</h2>
   <figure class="waska">
     <img src="../screenshots/panel-radio.png" alt="Zakładka Radio w panelu, podświetlony blok sieci domowej" loading="lazy">
     <figcaption>Zakładka Radio: czas panelu, moce radia, hasło własnej sieci modułu i sieć domowa (nazwa sieci i adres na screenie są przykładowe). Żółta ramka: blok „Sieć domowa”.</figcaption>
@@ -108,19 +83,50 @@
 </section>
 
 <section class="karta">
-  <h2><span class="nr">7</span> Podłącz moduł do Betaflight (MSP)</h2>
+  <h2><span class="nr">4</span> Aktualizacje</h2>
+  <figure class="waska">
+    <img src="../screenshots/panel-aktualizacja.png" alt="Zakładka Aktualizacja w panelu, przycisk Sprawdź aktualizacje podświetlony żółtą ramką" loading="lazy">
+    <figcaption>Zakładka Aktualizacja: moduł sam sprawdza nowe wersje na GitHubie i pokazuje, co masz wgrane. Żółta ramka: „Sprawdź aktualizacje”.</figcaption>
+  </figure>
+  <p>W sieci domowej kliknij <b>„Sprawdź aktualizacje”</b>, a przy nowej wersji — <b>„Instaluj”</b>. Moduł sam pobierze plik właściwy dla Twojej płytki, wgra go i zrestartuje się; parowanie z kamerą i ustawienia zostają. Nie odcinaj zasilania podczas wgrywania. Plik możesz też pobrać ręcznie z repozytorium i wgrać przyciskiem „Wgraj firmware”.</p>
+  <p class="center"><a class="btn drugi" href="https://github.com/OZtronic/camtrigger/releases" target="_blank" rel="noopener">Wydania na GitHubie</a></p>
+</section>
+
+<section class="karta">
+  <h2><span class="nr">5</span> Podłącz moduł do kontrolera lotu (MSP)</h2>
   <p>Ten krok jest opcjonalny — bez niego moduł steruje kamerą z panelu i z przycisku. Po podpięciu do kontrolera lotu dostajesz status kamery w goglach, nagrywanie po uzbrojeniu i sterowanie z aparatury.</p>
   <p class="k"><b>1.</b> Połącz moduł z kontrolerem 4 przewodami: 5 V, GND oraz TX modułu do pada RX wolnego UART-u w kontrolerze i RX modułu do pada TX tego samego UART-u (przewody sygnałowe krzyżujemy) + wspólna masa. Na schemacie przykład na UART2 (pady R2/T2) — równie dobrze może to być dowolny inny wolny UART.</p>
   <figure>
     <img src="../screenshots/schemat-podlaczenia.png" alt="Schemat podłączenia modułu CamTrigger do kontrolera lotu: warianty C3 i WROOM, skrzyżowane przewody TX/RX" loading="lazy">
     <figcaption>Schemat podłączenia: UART krzyżujemy (TX modułu do RX kontrolera, RX modułu do TX kontrolera), zasilanie tylko z regulowanego pada 5 V kontrolera — nigdy wprost z pakietu LiPo.</figcaption>
   </figure>
-  <p class="k"><b>2.</b> W konfiguratorze Betaflight, w zakładce <b>Porty</b>, włącz <b>MSP</b> (115200) na porcie, do którego podłączony jest moduł. <b>Serial Rx</b> na tym porcie ma zostać wyłączony (to osobna funkcja — odbiornik szeregowy).</p>
+</section>
+
+<section class="karta">
+  <h2><span class="nr">6</span> Połącz z kamerą i ustaw format</h2>
+  <figure class="waska">
+    <img src="../screenshots/panel-kamera.png" alt="Zakładka Kamera w panelu: karta połączenia z kamerą, podświetlony przycisk Skanuj i połącz" loading="lazy">
+    <figcaption>Zakładka Kamera: karta połączenia z kamerą, ekranik kamery i ustawienia formatu. Żółta ramka: przycisk „Skanuj i połącz”.</figcaption>
+  </figure>
+  <p class="k"><b>1.</b> Włącz kamerę i włącz w niej połączenia bezprzewodowe.</p>
+  <p class="k"><b>2.</b> W panelu kliknij <b>„Skanuj i połącz”</b>. Moduł znajdzie kamerę i zacznie parowanie.</p>
+  <p class="k"><b>3.</b> Przy pierwszym połączeniu kamera pokaże kod PIN — wpisz go w panelu. Później wystarczy przycisk <b>„Połącz”</b> — moduł pamięta kamerę.</p>
+  <p>Dioda na module: żółta miga — moduł nie jest sparowany z kamerą; niebieska miga — trwa łączenie; zielona — połączono; czerwona — kamera nagrywa.</p>
+  <figure class="waska">
+    <img src="../screenshots/panel-kamera-dol.png" alt="Dół zakładki Kamera: przyciski trybów i migawki oraz Autotest połączenia, podświetlone żółtymi ramkami" loading="lazy">
+    <figcaption>Dół zakładki Kamera: model kamery, przyciski Uśpij / Wybudź / Autotest i dziennik modułu. Żółte ramki: przyciski trybów z migawką i Autotest.</figcaption>
+  </figure>
+  <p>Ekranik pokazuje na żywo stan kamery: tryb, baterię, czas filmu na karcie i liczbę plików. Przyciskami <b>Wideo / Zdjęcie / Multi</b> zmienisz tryb, a duży przycisk to migawka — start i stop nagrania albo zdjęcie. Z list po prawej ustawisz format kamery: rozdzielczość, klatki, obiektyw i stabilizację — kamera potwierdza każdą zmianę, a panel pokazuje jej prawdziwy stan. <b>Autotest połączenia</b> sprawdza całość krok po kroku, a wynik zobaczysz w dzienniku.</p>
+</section>
+
+<section class="karta">
+  <h2><span class="nr">7</span> Skonfiguruj Betaflight: Porty i OSD</h2>
+  <p class="k"><b>1.</b> W konfiguratorze Betaflight, w zakładce <b>Porty</b>, włącz <b>MSP</b> (115200) na porcie, do którego podłączony jest moduł. <b>Serial Rx</b> na tym porcie ma zostać wyłączony (to osobna funkcja — odbiornik szeregowy).</p>
   <figure>
     <img src="../screenshots/betaflight-porty.png" alt="Betaflight, zakładka Porty: MSP włączone przy UART2, podświetlone żółtą ramką" loading="lazy">
     <figcaption>Zakładka Porty: MSP włączone przy UART2 (żółta ramka), Serial Rx wyłączony.</figcaption>
   </figure>
-  <p class="k"><b>3.</b> W zakładce <b>OSD</b> zaznacz elementy <b>Niestandardowy komunikat 1–4</b> (Custom Message 1–4) i ustaw je w podglądzie w miejscu, które Ci pasuje — tam moduł pisze status kamery.</p>
+  <p class="k"><b>2.</b> W zakładce <b>OSD</b> zaznacz elementy <b>Niestandardowy komunikat 1–4</b> (Custom Message 1–4) i ustaw je w podglądzie w miejscu, które Ci pasuje — tam moduł pisze status kamery.</p>
   <figure>
     <img src="../screenshots/betaflight-osd.png" alt="Betaflight, zakładka OSD: zaznaczone Niestandardowy komunikat 1–4, podświetlone żółtą ramką, podgląd CUSTOM MSG1–4" loading="lazy">
     <figcaption>Zakładka OSD: zaznaczone Niestandardowy komunikat 1–4 (żółta ramka) i ich podgląd CUSTOM MSG1–4 w prawym oknie.</figcaption>
@@ -173,17 +179,7 @@
 </section>
 
 <section class="karta">
-  <h2><span class="nr">11</span> Aktualizacje</h2>
-  <figure class="waska">
-    <img src="../screenshots/panel-aktualizacja.png" alt="Zakładka Aktualizacja w panelu, przycisk Sprawdź aktualizacje podświetlony żółtą ramką" loading="lazy">
-    <figcaption>Zakładka Aktualizacja: moduł sam sprawdza nowe wersje na GitHubie i pokazuje, co masz wgrane. Żółta ramka: „Sprawdź aktualizacje”.</figcaption>
-  </figure>
-  <p>W sieci domowej kliknij <b>„Sprawdź aktualizacje”</b>, a przy nowej wersji — <b>„Instaluj”</b>. Moduł sam pobierze plik właściwy dla Twojej płytki, wgra go i zrestartuje się; parowanie z kamerą i ustawienia zostają. Nie odcinaj zasilania podczas wgrywania. Plik możesz też pobrać ręcznie z repozytorium i wgrać przyciskiem „Wgraj firmware”.</p>
-  <p class="center"><a class="btn drugi" href="https://github.com/OZtronic/camtrigger/releases" target="_blank" rel="noopener">Wydania na GitHubie</a></p>
-</section>
-
-<section class="karta">
-  <h2><span class="nr">12</span> Gdy coś nie działa</h2>
+  <h2><span class="nr">11</span> Gdy coś nie działa</h2>
   <figure class="waska">
     <img src="../screenshots/panel-faq.png" alt="Zakładka FAQ w panelu modułu" loading="lazy">
     <figcaption>Zakładka FAQ w panelu: odpowiedzi na najczęstsze pytania i karta Pierwsze kroki.</figcaption>
@@ -194,7 +190,7 @@
 </main>
 <footer>
   <p>Ta sama instrukcja do pobrania: <a href="../docs/instrukcja-krok-po-kroku.pdf">instrukcja-krok-po-kroku.pdf</a> · Kod i wydania: <a href="https://github.com/OZtronic/camtrigger" target="_blank" rel="noopener">github.com/OZtronic/camtrigger</a></p>
-  <p class="en">EN: Step-by-step: flash a blank module in the browser (web flasher, pick your board), power the module with 5 V, press BOOT and join the CamTrigger-XXXX network (password: camtrigger), open http://10.0.0.1, pair the camera in the Camera tab (“Scan &amp; connect”, enter the PIN), set the camera format, optionally save your home network in the Radio tab, wire the module to the flight controller (MSP, Custom Message 1-4) for the OSD status, arming automation, presets by Betaflight profile and transmitter control with the live AUX channel test, and update from the Update tab — the module downloads the right file for your board by itself.</p>
+  <p class="en">EN: Step-by-step: flash a blank module in the browser (web flasher, pick your board), power the module with 5 V, press BOOT and join the CamTrigger-XXXX network (password: camtrigger), open http://10.0.0.1, save your home network in the Radio tab, update the firmware from the Update tab — the module downloads the right file for your board by itself — then wire the module to the flight controller, pair the camera in the Camera tab (“Scan &amp; connect”, enter the PIN) and set the camera format, and configure Betaflight (MSP in Ports, Custom Message 1-4 in OSD) for the OSD status, arming automation, presets by Betaflight profile and transmitter control with the live AUX channel test.</p>
   <p>© 2026 OZtronic. CamTrigger to niezależny produkt; nazwy kamer służą wyłącznie opisowi zgodności.</p>
 </footer>
 </body>
