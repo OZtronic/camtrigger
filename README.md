@@ -9,7 +9,7 @@ settings, sleep and wake-up. On top of that: camera status in the Betaflight
 OSD, recording on arming, transmitter control and camera setting presets —
 including presets assigned to Betaflight rate profiles.
 
-An **OZtronic** product. Current firmware version: **1.7.36** — the only
+An **OZtronic** product. Current firmware version: **1.7.37** — the only
 version published in this repository.
 
 📄 **Full step-by-step manual:** [instrukcja-krok-po-kroku.pdf](docs/instrukcja-krok-po-kroku.pdf) — from flashing, through camera pairing and Betaflight, to the first flight (in Polish).
@@ -19,7 +19,7 @@ version published in this repository.
 ## Supported boards
 
 The same firmware runs on two boards — the panel shows the board next to
-the version (e.g. `FW 1.7.36-C3`), and updates are board-aware: a module
+the version (e.g. `FW 1.7.37-C3`), and updates are board-aware: a module
 sees and installs only the file for **its own** board.
 
 | Board | Status | Update file (panel / OTA) | First flash (USB) |
@@ -122,8 +122,8 @@ and the install run is recorded in the log (Camera tab).
 
 Manual update: a single file from the `firmware/` folder of this
 repository (or from the release's Assets section):
-`camtrigger-ota-1.7.36.bin` for the ESP32-C3 or
-`camtrigger-wroom-ota-1.7.36.bin` for the ESP32-WROOM. Download it and
+`camtrigger-ota-1.7.37.bin` for the ESP32-C3 or
+`camtrigger-wroom-ota-1.7.37.bin` for the ESP32-WROOM. Download it and
 upload it in the module panel ("Update" tab, "Choose file").
 
 📄 Step-by-step guide: [instrukcja-ota.pdf](docs/instrukcja-ota.pdf)
@@ -136,8 +136,8 @@ to download or install.
 
 For advanced users only: first install of a blank module, or a module
 that does not respond. The full esptool image lives separately, in the
-`firmware/esptool/` folder (`camtrigger-full-0x0-1.7.36.bin` for the C3,
-`camtrigger-wroom-full-0x0-1.7.36.bin` for the WROOM, address 0x0).
+`firmware/esptool/` folder (`camtrigger-full-0x0-1.7.37.bin` for the C3,
+`camtrigger-wroom-full-0x0-1.7.37.bin` for the WROOM, address 0x0).
 Note: a full image erases the module's memory, including the camera
 pairing. You do not need this file day to day.
 
