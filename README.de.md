@@ -1,4 +1,4 @@
-**Sprache / Language / Język:** [Polski](README.pl.md) · [English](README.md) · **Deutsch**
+**Sprache / Language / Język:** [Polski](README.md) · [English](README.en.md) · **Deutsch**
 
 # CamTrigger
 
