@@ -14,6 +14,8 @@ die einzige Version, die in diesem Repository veröffentlicht wird.
 
 📄 **Ausführliche Schritt-für-Schritt-Anleitung:** [instrukcja-krok-po-kroku.pdf](docs/instrukcja-krok-po-kroku.pdf) — vom Flashen über die Kamera-Kopplung und Betaflight bis zum ersten Flug (auf Polnisch).
 
+🌐 **Dieselbe Anleitung als Webseite:** [oztronic.github.io/camtrigger/start](https://oztronic.github.io/camtrigger/start/) — nummerierte Schritt-Karten mit markierten Screenshots und Anschlussplan (auf Polnisch).
+
 ## Unterstützte Boards
 
 Dieselbe Firmware läuft auf zwei Boards — das Panel zeigt das Board neben

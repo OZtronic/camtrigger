@@ -14,6 +14,8 @@ version published in this repository.
 
 📄 **Full step-by-step manual:** [instrukcja-krok-po-kroku.pdf](docs/instrukcja-krok-po-kroku.pdf) — from flashing, through camera pairing and Betaflight, to the first flight (in Polish).
 
+🌐 **The same manual as a web page:** [oztronic.github.io/camtrigger/start](https://oztronic.github.io/camtrigger/start/) — numbered step cards with highlighted screenshots and the wiring diagram.
+
 ## Supported boards
 
 The same firmware runs on two boards — the panel shows the board next to

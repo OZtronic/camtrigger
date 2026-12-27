@@ -14,6 +14,8 @@ wersja udostępniana w tym repozytorium.
 
 📄 **Pełna instrukcja krok po kroku:** [instrukcja-krok-po-kroku.pdf](docs/instrukcja-krok-po-kroku.pdf) — od wgrania firmware, przez parowanie kamery i Betaflight, do pierwszego lotu.
 
+🌐 **Ta sama instrukcja jako strona WWW:** [oztronic.github.io/camtrigger/start](https://oztronic.github.io/camtrigger/start/) — numerowane karty kroków z podświetlonymi screenami i schematem podłączenia.
+
 ## Wspierane płytki
 
 Ten sam firmware działa na dwóch płytkach — panel pokazuje płytkę obok
