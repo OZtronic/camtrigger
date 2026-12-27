@@ -9,13 +9,15 @@ uśpienie i wybudzenie. Do tego status kamery w OSD Betaflight, nagrywanie po
 uzbrojeniu drona, sterowanie z aparatury i presety ustawień kamery — także
 przypisane do profili Betaflight.
 
-Produkt marki **OZtronic**. Bieżąca wersja firmware: **1.7.34** — to jedyna
+Produkt marki **OZtronic**. Bieżąca wersja firmware: **1.7.35** — to jedyna
 wersja udostępniana w tym repozytorium.
+
+📄 **Pełna instrukcja krok po kroku:** [instrukcja-krok-po-kroku.pdf](docs/instrukcja-krok-po-kroku.pdf) — od wgrania firmware, przez parowanie kamery i Betaflight, do pierwszego lotu.
 
 ## Wspierane płytki
 
 Ten sam firmware działa na dwóch płytkach — panel pokazuje płytkę obok
-wersji (np. `FW 1.7.34-C3`), a aktualizacje są świadome płytki: moduł
+wersji (np. `FW 1.7.35-C3`), a aktualizacje są świadome płytki: moduł
 widzi i instaluje wyłącznie plik dla **własnej** płytki.
 
 | Płytka | Status | Plik do aktualizacji (panel / OTA) | Pierwsze wgranie (USB) |
@@ -114,8 +116,8 @@ a przebieg instalacji zapisuje w dzienniku (zakładka Kamera).
 
 Aktualizacja ręczna: do wgrania służy **jeden plik** z katalogu
 `firmware/` tego repozytorium (albo z sekcji Assets wydania):
-`camtrigger-ota-1.7.34.bin` dla ESP32-C3 albo
-`camtrigger-wroom-ota-1.7.34.bin` dla ESP32-WROOM. Pobierz go i wgraj
+`camtrigger-ota-1.7.35.bin` dla ESP32-C3 albo
+`camtrigger-wroom-ota-1.7.35.bin` dla ESP32-WROOM. Pobierz go i wgraj
 w panelu modułu (karta „Aktualizacja”, „Wybierz plik”).
 
 📄 Instrukcja krok po kroku: [instrukcja-ota.pdf](docs/instrukcja-ota.pdf)
@@ -128,8 +130,8 @@ Bez pobierania i instalowania czegokolwiek.
 
 Wyjątek dla zaawansowanych: pierwsza instalacja pustego modułu albo
 moduł, który nie odpowiada. Pełny obraz dla esptool leży osobno,
-w katalogu `firmware/esptool/` (`camtrigger-full-0x0-1.7.34.bin` dla C3,
-`camtrigger-wroom-full-0x0-1.7.34.bin` dla WROOM, adres 0x0). Uwaga:
+w katalogu `firmware/esptool/` (`camtrigger-full-0x0-1.7.35.bin` dla C3,
+`camtrigger-wroom-full-0x0-1.7.35.bin` dla WROOM, adres 0x0). Uwaga:
 pełny obraz kasuje pamięć modułu, w tym parowanie z kamerą. Na co dzień
 ten plik nie jest potrzebny.
 

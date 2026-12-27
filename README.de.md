@@ -9,13 +9,15 @@ Formateinstellungen, Ruhezustand und Aufwecken. Dazu: Kamerastatus im
 Betaflight-OSD, Aufnahme beim Scharfschalten, Sendersteuerung und Presets
 für Kameraeinstellungen — auch zugeordnet zu Betaflight-Rate-Profilen.
 
-Ein Produkt der Marke **OZtronic**. Aktuelle Firmware-Version: **1.7.34** —
+Ein Produkt der Marke **OZtronic**. Aktuelle Firmware-Version: **1.7.35** —
 die einzige Version, die in diesem Repository veröffentlicht wird.
+
+📄 **Ausführliche Schritt-für-Schritt-Anleitung:** [instrukcja-krok-po-kroku.pdf](docs/instrukcja-krok-po-kroku.pdf) — vom Flashen über die Kamera-Kopplung und Betaflight bis zum ersten Flug (auf Polnisch).
 
 ## Unterstützte Boards
 
 Dieselbe Firmware läuft auf zwei Boards — das Panel zeigt das Board neben
-der Version (z. B. `FW 1.7.34-C3`), und Updates sind board-bewusst: Ein
+der Version (z. B. `FW 1.7.35-C3`), und Updates sind board-bewusst: Ein
 Modul sieht und installiert ausschließlich die Datei für **sein eigenes**
 Board.
 
@@ -121,8 +123,8 @@ der Verlauf der Installation steht im Protokoll (Tab Kamera).
 
 Manuelles Update: eine einzige Datei aus dem Ordner `firmware/`
 dieses Repositorys (oder aus dem Assets-Bereich des Releases):
-`camtrigger-ota-1.7.34.bin` für den ESP32-C3 oder
-`camtrigger-wroom-ota-1.7.34.bin` für den ESP32-WROOM. Laden Sie sie
+`camtrigger-ota-1.7.35.bin` für den ESP32-C3 oder
+`camtrigger-wroom-ota-1.7.35.bin` für den ESP32-WROOM. Laden Sie sie
 herunter und im Modul-Panel hoch (Tab „Aktualisierung", „Datei wählen").
 
 📄 Schritt-für-Schritt-Anleitung: [instrukcja-ota.pdf](docs/instrukcja-ota.pdf)
@@ -135,8 +137,8 @@ klicken. Ganz ohne Downloads und Installationen.
 
 Nur für Fortgeschrittene: erste Installation eines leeren Moduls oder
 ein Modul, das nicht reagiert. Das vollständige esptool-Image liegt
-separat im Ordner `firmware/esptool/` (`camtrigger-full-0x0-1.7.34.bin`
-für den C3, `camtrigger-wroom-full-0x0-1.7.34.bin` für den WROOM,
+separat im Ordner `firmware/esptool/` (`camtrigger-full-0x0-1.7.35.bin`
+für den C3, `camtrigger-wroom-full-0x0-1.7.35.bin` für den WROOM,
 Adresse 0x0). Achtung: Ein vollständiges Image löscht den Speicher des
 Moduls, einschließlich der Kamera-Kopplung. Im Alltag brauchen Sie
 diese Datei nicht.
