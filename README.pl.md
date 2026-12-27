@@ -148,7 +148,12 @@ z aparatury (przełącznik trybów 2- lub 3-pozycyjny z opcją odwrócenia
 kierunku, przycisk migawki) oraz automat presetów kamery wg profili
 rate. Po stronie Betaflight ustawiasz tylko port (MSP) i pola OSD —
 reszta konfiguracji jest w panelu modułu, łącznie ze znalezieniem
-wolnych kanałów AUX w zakładce Receiver.
+wolnych kanałów AUX w zakładce Receiver. Sam automat — nagrywanie po
+uzbrojeniu, stop po rozbrojeniu i uśpienie kamery — działa na samym
+stanie uzbrojenia z Betaflight i nie wymaga żadnego wolnego kanału
+AUX ani przełączników na aparaturze; przełącznik trybów i migawka to
+opcjonalny dodatek, więc np. na aparaturze sześciokanałowej bez
+wolnych przełączników automat działa w pełni.
 
 📄 Instrukcja krok po kroku: [instrukcja-msp.pdf](docs/instrukcja-msp.pdf)
 

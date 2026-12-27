@@ -156,7 +156,13 @@ Entschärfen mit 2–60 s Verzögerung, Sendersteuerung (Modusschalter mit
 2 oder 3 Positionen mit Umkehrung, Auslösetaste) sowie Kamera-Presets
 nach Rate-Profil. In Betaflight stellen Sie nur den Port (MSP) und die
 OSD-Felder ein — der Rest wird im Panel des Moduls konfiguriert,
-einschließlich des Findens freier AUX-Kanäle im Tab Receiver.
+einschließlich des Findens freier AUX-Kanäle im Tab Receiver. Die
+Automatik selbst — Aufnahme beim Scharfschalten, Stopp beim
+Entschärfen und Kamera-Schlaf — läuft allein über den
+Scharfschalt-Zustand aus Betaflight und braucht keinen freien
+AUX-Kanal und keine Schalter am Sender; Modusschalter und
+Auslösetaste sind ein optionales Extra, sodass die Automatik auch an
+einem Sechskanal-Sender ohne freie Schalter vollständig funktioniert.
 
 📄 Schritt-für-Schritt-Anleitung: [instrukcja-msp.pdf](docs/instrukcja-msp.pdf)
 

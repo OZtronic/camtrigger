@@ -152,7 +152,12 @@ transmitter control (2- or 3-position mode switch with direction
 invert, shutter button) and camera presets by rate profile. On the
 Betaflight side you only set the port (MSP) and the OSD fields — the
 rest is configured in the module panel, including finding free AUX
-channels in the Receiver tab.
+channels in the Receiver tab. The automation itself — recording on
+arming, stop on disarming and camera sleep — runs purely on the
+Betaflight arming state and needs no free AUX channel and no switches
+on the transmitter; the mode switch and shutter button are an
+optional extra, so the automation works in full even on a
+six-channel transmitter with no spare switches.
 
 📄 Step-by-step guide: [instrukcja-msp.pdf](docs/instrukcja-msp.pdf)
 

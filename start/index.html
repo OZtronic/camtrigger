@@ -20,6 +20,7 @@
   .karta h2{ display:flex; align-items:center; gap:12px; margin:0 0 10px; font-size:20px; }
   .nr{ flex:0 0 auto; width:34px; height:34px; border-radius:10px; background:var(--ciem); color:var(--zolt); font-weight:700; font-size:18px; display:flex; align-items:center; justify-content:center; }
   .karta p{ font-size:15.5px; line-height:1.55; margin:0 0 10px; }
+  .karta p.uwaga{ background:#fdf6e0; border:1px solid #eee0ae; border-radius:10px; padding:10px 14px; }
   .karta p.k{ margin-left:14px; }
   .karta ul{ font-size:15.5px; line-height:1.55; margin:0 0 10px; padding-left:22px; }
   figure{ margin:12px 0; text-align:center; }
@@ -134,6 +135,7 @@
     <figcaption>Zakładka Betaflight: status połączenia z kontrolerem i karta Funkcje (żółta ramka).</figcaption>
   </figure>
   <p>Zaznacz, czego potrzebujesz — każda funkcja działa niezależnie: <b>status kamery w OSD</b>, <b>REC po uzbrojeniu</b> (kamera sama zaczyna nagrywać po uzbrojeniu drona), <b>STOP po rozbrojeniu</b> z opóźnieniem 2–60 s oraz <b>uśpienie kamery po stopie</b>. Na górze karty widać podgląd uzbrojenia z aparatury — po podłączeniu kontrolera zamiast „brak łączności z FC” zobaczysz bieżący stan. Testuj bez śmigieł.</p>
+  <p class="uwaga"><b>Automat nie potrzebuje przełączników.</b> REC po uzbrojeniu, STOP po rozbrojeniu i uśpienie kamery działają na samym stanie uzbrojenia, który moduł czyta z Betaflight przez MSP — nie wymagają żadnego wolnego kanału AUX ani przełączników na aparaturze. Przełącznik trybów i migawka z kroku 10 to opcjonalny dodatek. Masz na przykład aparaturę sześciokanałową bez wolnych przełączników? Automat i tak działa w pełni.</p>
 </section>
 
 <section class="karta">
