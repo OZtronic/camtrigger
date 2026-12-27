@@ -226,6 +226,10 @@ Firmware terms of use (full text: [FIRMWARE-LICENSE.md](FIRMWARE-LICENSE.md)):
 - the firmware may be downloaded and used **for personal use**;
 - you may **not** sell the firmware (alone or as part of third-party products, including boards with the firmware flashed) or modify it.
 
+## Other OZtronic products
+
+- **[FCbridge](https://github.com/OZtronic/fcbridge)** — an ESP32 module that brings full Betaflight configuration to WiFi: the panel and the Betaflight app connect to the flight controller with no USB cable, also out in the field.
+
 ## Legal information
 
 CamTrigger is an independent OZtronic product. The camera names listed
